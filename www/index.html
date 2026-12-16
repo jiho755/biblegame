@@ -189,7 +189,7 @@ button.b.no{--f:var(--bad);box-shadow:0 -3px 0 var(--f),0 3px 0 var(--f),-3px 0 
 .n.sp{cursor:default}.n.sp i{font-size:17px!important;padding:0 0 12px!important}.n.sp>span{height:auto;min-height:18px;margin-top:-4px}.n.sp>span b{font:15px/1.2 Galm,sans-serif;color:#fff6dc;white-space:nowrap}.n.sp>span b:not(:empty){background:#3a2416;padding:2px 6px 3px;box-shadow:0 -2px 0 var(--ol),0 2px 0 var(--ol),-2px 0 0 var(--ol),2px 0 0 var(--ol)}
 .eve{position:fixed!important;inset:0;z-index:0!important;pointer-events:none!important;background:linear-gradient(#4a2160,#c2562f)}
 .nextg{flex:1;margin:0;min-height:44px;padding:5px 8px 7px;display:flex;align-items:center;justify-content:center;gap:8px;background:#f6ebcb;border:4px solid var(--ol);color:#2f1a08;font-size:16px;line-height:1.25;text-align:center}.nextg img{width:26px;height:27px;image-rendering:pixelated}
-.sd img{image-rendering:pixelated}.rested{flex:3;margin:0;min-height:72px;padding:6px 8px 8px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#5a3a20;border:4px solid var(--ol);color:#f3dcb2;font-size:15px;line-height:1.35}.rested b{font-size:18px;color:#fff3d4}.rested+button{flex:1.3;font-size:18px;white-space:nowrap;padding-inline:4px}
+.sd img{image-rendering:pixelated}.rested{flex:3;margin:0;min-height:72px;padding:6px 8px 8px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#5a3a20;border:4px solid var(--ol);color:#f3dcb2;font-size:15px;line-height:1.35}.rested b{font-size:18px;color:#fff3d4}.tst{display:flex;align-items:center;gap:6px;margin:auto 0 8px;padding:6px;background:#2b1c14d9;color:#ffd87e;font-size:14px}.tst b{flex:none;padding:0 2px}.tst button{flex:1 1 auto;min-height:44px;padding:2px 4px 6px;font-size:15px;white-space:nowrap}.tst+.sides{margin-top:0}.flat main>.tst button{pointer-events:auto}.rested+button{flex:1.3;font-size:18px;white-space:nowrap;padding-inline:4px}
 #gift{width:min(90vw,380px);max-height:94dvh;overflow:auto;padding:16px 14px 18px;border:4px solid var(--ol);background:var(--wd);box-shadow:inset 0 5px 0 var(--wh),inset 0 -6px 0 var(--wl);color:#fff3d4;text-align:center}#gift::backdrop{background:#140c08b0}#gift h2{margin:2px 0 12px;font-size:24px;line-height:1.2;text-shadow:2px 2px 0 var(--ol)}
 .cardv{display:block;width:min(100%,290px,calc((94dvh - 270px)*.708));min-width:170px;height:auto;margin:0 auto}.cardv:has(+.gets){min-width:140px;width:min(100%,290px,calc((94dvh - 344px)*.708))}.pk{display:block;margin:-34px auto 0;width:120px;height:auto;image-rendering:pixelated}
 .gets{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.gets li{display:grid;grid-template-columns:46px 1fr;align-items:center;column-gap:10px;padding:6px 10px 7px;background:#f6ebcb;border:3px solid var(--ol);color:#2f1a08;font-size:17px;line-height:1.25;text-align:left}.gets li>img,.gets li>.hn{grid-row:1/span 2;justify-self:center;max-width:44px;height:38px;object-fit:contain;image-rendering:pixelated}.gets li:not(:has(small))>img{grid-row:1}.gets small{grid-column:2;font-size:14px;color:#6b4a2c}.hn{display:grid;place-items:center;width:38px;background:var(--wd);border:3px solid var(--ol);color:#ffd87e;font-size:22px}
@@ -661,6 +661,7 @@ $.addEventListener('click',e=>{
   else if(d.ch)chap(...d.ch.split('.').map(Number));
   else if(d.a==='again')again();
   else if(d.a==='road')road();else if(d.a==='today')today();else if(d.a==='bag')bag();
+  else if(d.tw)testWalk(d.tw);
   else if(d.m)mate(d.m);else if(d.card)showCard(+d.card);
   else if(d.a==='miss')start(mix(S.qs.filter((x,i)=>S.res[i]<2)),S.lv);
   else if(d.a==='home')home();
@@ -692,6 +693,10 @@ function grant(n){const g=giftAt(lapOf(n),posOf(n));if(!g)return;M.bun+=g.b||0;M
 const dayBtn=()=>{const z=doneToday();return `<button class="day" data-a="road">${z?'':'<u aria-hidden="true"></u>'}<span>오늘의 말씀</span><small>${z?'오늘 완료':`${nth(RD.n%LAP+1)} 걸음`}</small></button>`};
 function road(){const go=RD.see<RD.n,p=posOf(RD.n);S={view:'road',p:go?p-1:p===LAP&&!doneToday()?0:p,go};draw();scrollTo(0,0);look();if(go)stride()}
 const RB=k=>k<8?1:k<17?4:7,RF=['마리아','삭개오','룻','아모스','글로바','베드로'].map(n=>CA[0].findIndex(c=>c[0]===n));
+// 시험용 앱에서만 보이는 단추: 기다리지 않고 걸어 본다. 스토어 앱과 웹에서는 나오지 않는다
+const TEST=(()=>{try{return !!window.EmmausApp?.test?.()}catch{return false}})();
+function testWalk(k){if(!TEST||S.go)return;if(k==='0'){Object.assign(RD,{n:0,d:0,see:0,on:[],at:[]});M.xh=0;save();cloudNow();return road()}
+  const c=k==='5'?5-RD.n%5:1,d=RD.d;for(let i=0;i<c;i++){RD.d=dayNo();grant(++RD.n)}RD.d=d;RD.see=RD.n-1;save();road()}
 function paintRoad(){
   const p=S.p,lap=S.go?lapOf(RD.n):p?lapOf(RD.n):Math.floor(RD.n/LAP)+1,z=doneToday(),nx=[5,10,15,20,25].find(x=>x>p),g=nx&&giftAt(lap,nx);
   $.innerHTML=hud('엠마오 가는 길',`${lap>1?`<span>${lap}번째 길</span>`:''}<span>${p===LAP?'엠마오에 도착했어요':p?`${nth(p)} 걸음`:'예루살렘에서 출발해요'}</span>${p&&p<LAP?`<span>${LAP-p}걸음 남았어요</span>`:''}`,
@@ -699,7 +704,7 @@ function paintRoad(){
     trail(LAP+1,86,p,[0,1,2,3,4].map(i=>post(i*5+2,86,`${i*5+5}걸음 · ${giftName(giftAt(lap,i*5+5))}`)).join('')+
       span(0,LAP+1).map(k=>{const gf=k&&k%5===0,on=k<=p;return `<div class="n sp ${gf?on?'g1':'g0':on?'s1':'s0'}" ${spot(k,86)}>${k===p?pals(k):''}<i>${gf?'':k||''}</i><span><b>${k===0?'예루살렘':k===LAP?'엠마오':gf?`${k}걸음`:''}</b></span></div>`}).join(''),RB,i=>RF[(i/5|0)%RF.length])+
     `<div class="eve" style="opacity:${(p/LAP*.34).toFixed(2)}"></div>
-    <div class="sides"><button class="sd" data-a="bag"><img src="${SP.pack[2]}" width="30" height="31" alt="">보따리</button><span class="gapx"></span>${sd('data-mv="-1"','l','이전')}${sd('data-mv="1"','r','다음')}</div>
+    ${TEST?'<div class="tst"><b>시험용</b><button data-tw="1">한 걸음</button><button data-tw="5">다음 선물까지</button><button data-tw="0">처음부터</button></div>':''}<div class="sides"><button class="sd" data-a="bag"><img src="${SP.pack[2]}" width="30" height="31" alt="">보따리</button><span class="gapx"></span>${sd('data-mv="-1"','l','이전')}${sd('data-mv="1"','r','다음')}</div>
     <div class="dock">${z?`<p class="rested"><b>오늘 걸음을 마쳤어요</b>내일 새 말씀으로 만나요</p><button data-a="today">한 번 더</button>`:'<button class="go" data-a="today">오늘의 말씀 풀기</button>'}</div>`}
 async function stride(){
   const me=S,n=RD.n,to=posOf(n),end=()=>{if(S!==me)return;S.p=to;S.go=false;draw();look();present(n)};RD.see=n;save();

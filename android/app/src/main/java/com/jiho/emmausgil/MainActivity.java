@@ -6,6 +6,7 @@ import android.content.ClipData;
 import android.content.Intent;
 import android.content.ActivityNotFoundException;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
@@ -131,6 +132,12 @@ public class MainActivity extends Activity {
                     Toast.makeText(MainActivity.this, "인터넷 브라우저를 찾지 못했어요", Toast.LENGTH_SHORT).show();
                 }
             });
+        }
+
+        /** 시험용(디버그) 앱인지. 스토어 앱은 항상 false라 시험 단추가 나오지 않는다. */
+        @JavascriptInterface
+        public boolean test() {
+            return (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         }
 
         /** 말씀 카드 그림과 말씀을 다른 앱(카카오톡 등)으로 보낸다. 그림은 임시 폴더의 파일 하나만 덮어쓴다. */
