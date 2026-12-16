@@ -17,4 +17,8 @@
 - 스토어 앱(`app/live`): `store` 태그가 가리키는 커밋의 `www/`만 올라갑니다. 태그를 옮긴 뒤 Actions에서 **안내 페이지와 새 게임 파일 올리기** 를 실행합니다.
 - 자바 쪽(`android/`)이 바뀌면 앱을 다시 설치해야 합니다. 새 게임 파일이 새 자바 기능을 꼭 써야 하면 `tools/manifest.py`와 `Updates.java`의 `NATIVE`를 함께 올립니다.
 
+## 광고와 결제
+- 광고 번호는 `android/app/ads.properties`에 적습니다. 시험용 앱은 늘 구글의 시험용 광고를 씁니다.
+- Play Console의 일회성 상품 ID: `no_ads`(광고 없애기), `support_small`, `support_medium`, `support_large`(후원)
+
 글꼴: Galmuri (SIL Open Font License 1.1)

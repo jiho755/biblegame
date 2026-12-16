@@ -31,14 +31,15 @@ dt{font-weight:700}dd{margin:2px 0 0}
 <li><strong>로그인하지 않으면</strong> 계정 정보와 게임 기록을 서버로 보내지 않습니다. 게임은 모두 즐길 수 있습니다.</li>
 <li>앱을 켜면 새 게임 파일이 있는지 확인하며, 이때 <strong>IP 주소</strong>가 파일을 보관하는 GitHub 서버에 남을 수 있습니다.</li>
 <li><strong>기록 백업을 위해 Google로 로그인하면</strong> 계정 정보와 게임 기록을 서버에 보관합니다.</li>
-<li>광고 도구와 이용 분석 도구를 쓰지 않습니다.</li></ul></div>
+<li><strong>힌트를 더 받으려고 광고를 볼 때</strong> Google의 광고 서비스가 기기 정보를 처리합니다. 맞춤형이 아닌 광고를 요청하며, 광고는 보지 않아도 됩니다.</li>
+<li>이용 분석 도구는 쓰지 않습니다.</li></ul></div>
 
 <h2>1. 처리하는 개인정보와 목적</h2>
 <p>로그인 여부와 관계없이 처리하는 정보</p>
-<dl><div><dt>업데이트 확인 기록</dt><dd>IP 주소, 접속 시각. 앱이 새 게임 파일을 확인하고 내려받을 때 GitHub 서버에 자동으로 남습니다. 게임 기록이나 계정 정보는 보내지 않습니다.</dd></div></dl>
+<dl><div><dt>업데이트 확인 기록</dt><dd>IP 주소, 접속 시각. 앱이 새 게임 파일을 확인하고 내려받을 때 GitHub 서버에 자동으로 남습니다. 게임 기록이나 계정 정보는 보내지 않습니다.</dd></div><div><dt>광고 정보</dt><dd>광고 ID, IP 주소(대략적인 위치를 짐작하는 데 쓰일 수 있음), 기기·앱 정보, 광고를 보거나 누른 기록, 앱 성능 정보. 힌트가 거의 떨어져 광고를 준비할 때부터 Google AdMob이 자동으로 처리하며, 광고를 보여 주고 부정 이용을 막는 데 씁니다. ‘광고 없애기’를 구매한 이용자에게는 광고를 준비하지 않습니다.</dd></div><div><dt>구매 정보</dt><dd>구매한 상품과 구매 확인 값. ‘광고 없애기’와 후원 상품을 드리는 데 쓰며 기기에만 저장합니다. 결제는 Google Play가 처리하고, 운영자는 카드 번호 같은 결제 수단 정보를 받지 않습니다.</dd></div></dl>
 <p>기록 백업을 위해 Google로 로그인한 이용자에 한해 처리하는 정보</p>
 <dl><div><dt>Google 계정 정보</dt><dd>이메일 주소, 이름, 프로필 사진 주소, 계정 고유 번호. Google 로그인 때 전달받으며, 이용자를 구분하고 로그인을 유지하는 데 씁니다. 이름과 사진은 로그인 과정에서 함께 전달될 뿐 게임에서 쓰지 않습니다.</dd></div><div><dt>게임 기록</dt><dd>통과한 장과 별, 포도송이, 풀던 문제와 입력한 답, 틀린 말씀 목록, 마지막으로 푼 위치, ‘오늘의 말씀’ 걸음 수와 받은 선물, 마지막으로 푼 날과 엠마오에 도착한 날, 게임 설정, 저장 시각. 다른 기기나 다시 설치한 앱에서 이어서 풀 수 있게 하는 데 씁니다.</dd></div><div><dt>접속 기록</dt><dd>IP 주소, 기기·앱 정보, 로그인 시각. 로그인할 때 Google 서버에 자동으로 남으며, 부정 이용을 막고 서비스를 안전하게 운영하는 데 씁니다.</dd></div></dl>
-<p>전화번호, 위치, 연락처, 사진 파일, 마이크, 카메라는 이용하지 않습니다. 앱이 쓰는 기기 권한은 인터넷 연결과 알림, 그리고 폰을 다시 켰을 때 알림 시간을 맞추는 권한입니다. 알림은 이용자가 켠 경우에만 보내며, 알림 시간은 기기에만 저장합니다.</p>
+<p>전화번호, 위치, 연락처, 사진 파일, 마이크, 카메라는 이용하지 않습니다. 앱이 쓰는 기기 권한은 인터넷 연결, 광고 ID, 결제, 알림, 그리고 폰을 다시 켰을 때 알림 시간을 맞추는 권한입니다. 알림은 이용자가 켠 경우에만 보내며, 알림 시간은 기기에만 저장합니다.</p>
 
 <h2>2. 기기에만 저장되는 정보</h2>
 <p>게임 기록은 이용자의 기기에도 저장되며, 앱을 지우거나 앱 데이터를 지우면 함께 사라집니다.</p>
@@ -53,7 +54,7 @@ dt{font-weight:700}dd{margin:2px 0 0}
 <li>다른 법령에 따라 보관해야 하는 정보가 생기면 그 기간 동안 따로 보관합니다.</li></ul>
 
 <h2>4. 제3자 제공</h2>
-<p>개인정보를 다른 사람이나 회사에 팔거나 제공하지 않습니다. 다만 법률에 특별한 규정이 있거나 수사기관이 적법한 절차에 따라 요청하는 경우는 예외입니다.</p>
+<p>개인정보를 팔지 않습니다. 광고를 위해 Google이 처리하는 정보는 5항에 적었으며, 그 밖에는 다른 사람이나 회사에 제공하지 않습니다. 다만 법률에 특별한 규정이 있거나 수사기관이 적법한 절차에 따라 요청하는 경우는 예외입니다.</p>
 
 <h2>5. 처리 위탁과 국외 이전</h2>
 <p>로그인과 기록 보관을 Google의 Firebase 서비스에 맡기고 있습니다. 로그인 정보는 미국에 있는 서버에서 처리됩니다.</p>
@@ -61,6 +62,9 @@ dt{font-weight:700}dd{margin:2px 0 0}
 
 <p>게임 파일 보관과 전송은 GitHub에 맡기고 있습니다.</p>
 <dl><div><dt>받는 자</dt><dd>GitHub, Inc. (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">개인정보 처리방침</a>)</dd></div><div><dt>맡기는 일</dt><dd>새 게임 파일 보관과 전송</dd></div><div><dt>국가</dt><dd>미국 등</dd></div><div><dt>이전되는 항목</dt><dd>IP 주소, 접속 시각</dd></div><div><dt>이전 시기와 방법</dt><dd>앱을 켜거나 다시 열 때 암호화된 통신으로 전송</dd></div><div><dt>보유 기간</dt><dd>GitHub의 개인정보 처리방침에 따름</dd></div><div><dt>이전을 거부하는 방법</dt><dd>인터넷 연결을 끄고 이용하면 전송되지 않습니다. 이 경우 새 게임 파일을 받을 수 없지만 게임은 그대로 즐길 수 있습니다.</dd></div></dl>
+
+<p>광고는 Google의 AdMob 서비스를 이용합니다.</p>
+<dl><div><dt>받는 자</dt><dd>Google LLC (<a href="https://policies.google.com/technologies/partner-sites">Google이 정보를 이용하는 방법</a>)</dd></div><div><dt>하는 일</dt><dd>힌트를 받기 위한 광고 보여 주기, 광고 부정 이용 방지</dd></div><div><dt>국가</dt><dd>미국 등</dd></div><div><dt>이전되는 항목</dt><dd>1항의 광고 정보</dd></div><div><dt>이전 시기와 방법</dt><dd>광고를 준비하거나 볼 때 암호화된 통신으로 전송</dd></div><div><dt>보유 기간</dt><dd>Google의 개인정보처리방침에 따름</dd></div><div><dt>이전을 거부하는 방법</dt><dd>‘광고 없애기’를 구매하거나 인터넷 연결을 끄고 이용하면 광고를 준비하지 않습니다. 광고 ID는 기기의 설정 → 개인정보 보호 → 광고에서 지울 수 있습니다.</dd></div></dl>
 
 <h2>6. 이용자의 권리</h2>
 <p>이용자는 언제든지 개인정보의 열람, 정정, 삭제, 처리 정지와 동의 철회를 요청할 수 있습니다. 앱에서 직접 계정을 삭제하거나 <a href="mailto:zihocoffice@gmail.com">zihocoffice@gmail.com</a>으로 요청해 주세요. 본인인지 확인한 뒤 지체 없이 처리합니다. 법정대리인이나 위임받은 사람도 요청할 수 있습니다.</p>
@@ -93,7 +97,9 @@ dt{font-weight:700}dd{margin:2px 0 0}
 <ul><li><strong>Without signing in</strong>, no account information or game progress is sent to a server. The whole game is available.</li>
 <li>When the app opens, it checks GitHub for updated game files. GitHub, Inc. (United States) may log your IP address and the access time. No game progress is sent.</li>
 <li><strong>If you sign in with Google</strong> to back up your progress, we process your email address, name, profile picture URL and account identifier, your game progress (including daily steps, the dates of your last step and arrivals, and gifts) and settings, and access logs (IP address, device and app information, sign-in time). We use them only for sign-in, backup and security.</li>
-<li>We do not use advertising or analytics tools, and we do not sell or share your data.</li>
+<li>If you choose to watch a rewarded ad for hints, Google AdMob processes your advertising ID, IP address (which may indicate approximate location), device and app information, ad interactions and diagnostics. This starts when you are almost out of hints. We request non-personalized ads. Buying “Remove ads” stops ad requests.</li>
+<li>Google Play processes purchases. We never receive your payment details. Purchase status is stored only on your device.</li>
+<li>We do not use analytics tools, and we do not sell your data.</li>
 <li>Google LLC processes the data for us through Firebase. Sign-in data is processed in the United States. Game progress is stored in Seoul, Korea.</li>
 <li>Data is encrypted in transit and at rest, and only you can access your own backup through the app.</li>
 <li>We keep the data until you delete your account. Remaining copies in Google’s systems are removed within 180 days. Google keeps sign-in IP addresses for a few weeks.</li>
