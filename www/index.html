@@ -198,6 +198,7 @@ button.b.no{--f:var(--bad);box-shadow:0 -3px 0 var(--f),0 3px 0 var(--f),-3px 0 
 .g-note{position:relative;margin:14px 8px 0;padding:14px 14px 15px;background:#f6ebcb;border:3px solid #2b1c14;color:#2f1a08;text-align:left;font-size:17px;line-height:1.5}.g-note p{margin:0 0 10px}.g-note ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.g-note li{display:flex;align-items:center;gap:10px}.g-note li img{flex:none;width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
 #boot.gate .w3{position:relative;left:auto;bottom:auto;margin:4px auto 0;flex:none;animation:none}
 .g-tray{align-self:stretch;padding:16px 16px max(16px,2.4dvh);background:#4a2d17;border-top:4px solid #2b1c14;box-shadow:inset 0 5px 0 #7a4f2a;display:flex;flex-direction:column;align-items:center;gap:9px}.g-tray button{width:min(100%,430px);min-height:54px;font-size:19px}.g-tray .gg{--c:#fffaf0;--e:#d8c9a8;--hi:#fff;color:#2f1a08}.g-tray .later{min-height:48px;font-size:17px}.g-msg{margin:0;font-size:15px;line-height:1.4;color:#ffe3a3}.g-msg:empty{display:none}.g-two{display:flex;gap:9px;width:min(100%,430px)}.g-two button{flex:1;width:auto}.g-me{font-weight:700;overflow-wrap:anywhere}.endrow{display:flex;gap:8px}.endrow button{flex:1;width:auto!important;font-size:17px;min-height:clamp(40px,7.4dvh,54px);padding:2px 0 6px;margin-top:2px}.endrow .go{flex:1.4}.g-tray small{font-size:14px;line-height:1.45;color:#e6cfa6}
+.g-tray .g-law{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;font:15px/22px Galm,"Gowun Dodum",sans-serif;color:#ffe9c2;text-decoration:underline;text-underline-offset:4px}.g-tray .g-law:focus-visible{outline:2px solid #ffe9c2}
 @media(max-height:800px){.g-tray{gap:7px;padding-top:13px}.g-tray button{min-height:50px}.g-tray .later{min-height:44px}.g-top{padding-top:16px}.g-top .plank{padding:8px 10px 11px}.g-top h1{font-size:25px}.g-note{margin-top:10px;padding:11px 14px;font-size:16px}.g-note p{margin-bottom:7px}.g-note ul{gap:5px}}@media(max-height:690px){#boot.gate .w3{display:none}}@media(max-height:600px){.g-tray button{min-height:46px}.g-tray .later{min-height:42px}.g-note li img{width:24px;height:24px}}@media(max-height:560px){.w3{bottom:128px;scale:.8}}
 @media (prefers-reduced-motion:reduce){.wind{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -692,16 +693,17 @@ document.addEventListener('visibilitychange',()=>{if(!acct()?.uid)return;if(docu
 const tell=m=>{const e=B0.querySelector('.g-msg');if(e)e.textContent=m||''};
 const sheet=(title,body,tray)=>{B0.hidden=false;B0.className='gate';B0.innerHTML=`<div class="g-top">${ropes}<div class="plank"><h1>${title}</h1></div><div class="g-note">${body}</div></div><div class="w3" aria-hidden="true"></div><div class="g-tray"><p class="g-msg" aria-live="polite"></p>${tray}</div>`};
 const keeps=`<ul><li><img src="${SP.s1[2]}" alt="">모은 별과 통과한 장</li><li><img src="${SP.b2[2]}" alt="">포도송이</li><li><img src="${SP.scroll[2]}" alt="">풀던 문제와 틀린 말씀</li></ul>`;
+const law='<button class="g-law" data-g="law">개인정보 처리방침</button>';
 const invite=()=>sheet('기록 백업',`<p>로그인해 두면 폰을 바꾸거나 앱을 다시 깔아도 그대로 이어서 풀 수 있어요.</p>${keeps}`,
-  `<button class="gg" data-g="login">Google로 계속하기</button><button class="later" data-g="close">${M.seen?'닫기':'로그인 없이 시작하기'}</button><small>로그인하지 않아도 모두 즐길 수 있어요.${M.seen?'':'<br>나중에 설정에서 로그인할 수 있어요.'}</small>`);
+  `<button class="gg" data-g="login">Google로 계속하기</button><button class="later" data-g="close">${M.seen?'닫기':'로그인 없이 시작하기'}</button><small>로그인하지 않아도 모두 즐길 수 있어요.${M.seen?'':'<br>나중에 설정에서 로그인할 수 있어요.'}</small>${law}`);
 const panel=m=>{const a=acct()||{};sheet('기록 백업',`<p class="g-me">${String(a.email||'').replace(/[<>&"]/g,'')}</p><p>${M.bk?`마지막 백업: ${ago(M.bk)}`:'아직 백업하지 않았어요'}<br>문제를 풀면 저절로 백업돼요.</p>${keeps}`,
-  `<button class="go" data-g="close">닫기</button><div class="g-two"><button class="later" data-g="logout">로그아웃</button><button class="later" data-g="erase">계정 삭제</button></div>`);tell(m)};
+  `<button class="go" data-g="close">닫기</button><div class="g-two"><button class="later" data-g="logout">로그아웃</button><button class="later" data-g="erase">계정 삭제</button></div>${law}`);tell(m)};
 const sure=()=>sheet('계정 삭제',`<p>백업해 둔 기록과 로그인 정보를 모두 지워요. 지운 백업은 되돌릴 수 없어요.</p><p>이 폰에 있는 기록은 그대로 남아요.</p>`,
   `<button class="later" data-g="erase2">계정과 백업 지우기</button><button class="go" data-g="back">그만두기</button>`);
 const gate=()=>{acct()?.uid?panel():invite()};
 B0.addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if(!g)return;
   if(g==='close'){M.seen=1;save();bye()}else if(g==='login'){tell('로그인 창을 여는 중이에요');EmmausApp.login()}
-  else if(g==='logout')EmmausApp.logout();else if(g==='erase')sure();else if(g==='back')panel();else if(g==='erase2'){tell('지우는 중이에요. 확인을 위해 한 번 더 로그인해요');EmmausApp.erase()}});
+  else if(g==='law')EmmausApp.privacy?.();else if(g==='logout')EmmausApp.logout();else if(g==='erase')sure();else if(g==='back')panel();else if(g==='erase2'){tell('지우는 중이에요. 확인을 위해 한 번 더 로그인해요');EmmausApp.erase()}});
 (async()=>{if(location.hash==='#boot'||!navigator.webdriver)await intro();
   const a=acct();if(a?.uid)cloudPull();
   if(a?.ready&&!a.uid&&!M.seen)invite();else if(!B0.hidden)bye()})();

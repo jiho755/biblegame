@@ -2,6 +2,8 @@ package com.jiho.emmausgil;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.content.SharedPreferences;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -31,6 +33,7 @@ public class MainActivity extends Activity {
     // 앱 안의 파일에 붙이는 주소. 실제 인터넷 주소가 아니라 이 앱 안에서만 쓰인다
     private static final String HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + HOST + "/index.html";
+    private static final String PRIVACY = "https://jiho755.github.io/biblegame/privacy.html";
 
     private FrameLayout root;
     private WebView web;
@@ -111,6 +114,18 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String account() {
             return backup.account();
+        }
+
+        /** 개인정보 처리방침을 폰의 브라우저로 연다. 주소를 고정해 다른 사이트는 열 수 없다. */
+        @JavascriptInterface
+        public void privacy() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY)));
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(MainActivity.this, "인터넷 브라우저를 찾지 못했어요", Toast.LENGTH_SHORT).show();
+                }
+            });
         }
 
         @JavascriptInterface
