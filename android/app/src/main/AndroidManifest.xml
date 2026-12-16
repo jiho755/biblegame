@@ -17,6 +17,11 @@
         android:theme="@style/AppTheme"
         android:appCategory="game">
 
+        <!-- 광고 도구가 찾는 앱 번호. 시험용 앱은 구글의 시험용 번호를 쓴다 -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/ad_app" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

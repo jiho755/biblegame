@@ -55,6 +55,8 @@ public class MainActivity extends Activity {
     private int wanted = -1;
     private long lastCheck;
     private Updates updates;
+    private Ads ads;
+    private Shop shop;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
 
     @Override
@@ -80,6 +82,8 @@ public class MainActivity extends Activity {
                 "window.appCloud&&window.appCloud(" + JSONObject.quote(kind) + "," + data + ")", null));
         updates = new Updates(getAssets()::open, new File(getFilesDir(), "web"),
                 FILES + (debuggable() ? "test/" : "live/"));
+        ads = new Ads(this, getString(R.string.ad_app), getString(R.string.ad_unit));
+        shop = new Shop(this, what -> tell("appShop", "'" + what + "'"));
         openGame();
 
         if (Build.VERSION.SDK_INT >= 33) {
@@ -248,6 +252,45 @@ public class MainActivity extends Activity {
                     .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())));
         }
 
+        /** 광고로 힌트를 줄 수 있는지. */
+        @JavascriptInterface
+        public boolean ads() {
+            return ads.available();
+        }
+
+        @JavascriptInterface
+        public void adPrepare() {
+            runOnUiThread(() -> {
+                if (!shop.noAds()) ads.prepare();
+            });
+        }
+
+        /** 광고를 보여 주고 결과를 appAd로 알린다. */
+        @JavascriptInterface
+        public void adShow() {
+            runOnUiThread(() -> ads.show(result -> tell("appAd", "'" + result + "'")));
+        }
+
+        @JavascriptInterface
+        public String shop() {
+            return shop.json();
+        }
+
+        @JavascriptInterface
+        public void buy(String id) {
+            runOnUiThread(() -> shop.buy(id));
+        }
+
+        @JavascriptInterface
+        public void shopRefresh() {
+            runOnUiThread(shop::refresh);
+        }
+
+        @JavascriptInterface
+        public String takeThanks() {
+            return shop.takeThanks();
+        }
+
         @JavascriptInterface
         public int version() {
             return updates.version();
@@ -395,12 +438,16 @@ public class MainActivity extends Activity {
         super.onResume();
         web.onResume();
         Reminder.dismiss(this);
-        if (lastCheck != 0) findUpdate();
+        if (lastCheck != 0) {
+            findUpdate();
+            shop.refresh();
+        }
     }
 
     @Override
     protected void onDestroy() {
         worker.shutdownNow();
+        shop.close();
         root.removeView(web);
         web.destroy();
         super.onDestroy();

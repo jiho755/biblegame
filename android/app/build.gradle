@@ -1,5 +1,12 @@
 plugins { id 'com.android.application' }
 
+// 광고 번호. 시험용 앱은 늘 구글의 시험용 광고만 쓴다(진짜 광고를 시험하면 계정이 정지될 수 있다)
+// 스토어 앱의 번호는 ads.properties에 적는다. 비어 있으면 스토어 앱에서 광고가 나오지 않는다
+def adTestApp = 'ca-app-pub-3940256099942544~3347511713'
+def adTestUnit = 'ca-app-pub-3940256099942544/5224354917'
+def adIds = new Properties()
+file('ads.properties').withInputStream { adIds.load(it) }
+
 def code = (System.getenv('APP_VERSION_CODE') ?: '1').toInteger()
 
 android {
@@ -38,11 +45,15 @@ android {
         // 시험용은 이름만 다르다. 스토어 앱을 깔 때는 시험용을 먼저 지운다
         debug {
             resValue 'string', 'app_name', '엠마오길 시험'
+            resValue 'string', 'ad_app', adTestApp
+            resValue 'string', 'ad_unit', adTestUnit
         }
         release {
             signingConfig signingConfigs.release
             minifyEnabled false
             resValue 'string', 'app_name', '엠마오길'
+            resValue 'string', 'ad_app', adIds.getProperty('app', '') ?: adTestApp
+            resValue 'string', 'ad_unit', adIds.getProperty('app', '') ? adIds.getProperty('rewarded', '') : ''
         }
     }
 
@@ -58,6 +69,8 @@ android {
 
 dependencies {
     implementation 'androidx.core:core:1.13.1'
+    implementation 'com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0'
+    implementation 'com.android.billingclient:billing:9.2.1'
     implementation platform('com.google.firebase:firebase-bom:34.11.0')
     implementation 'com.google.firebase:firebase-auth'
     implementation 'com.google.firebase:firebase-firestore'
