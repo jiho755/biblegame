@@ -699,9 +699,10 @@ const newer=()=>fresh?'<button class="upd" data-a="renew"><b>새 버전이 준�
 const dayBtn=()=>{const z=doneToday();return `<button class="day" data-a="road">${z?'':'<u aria-hidden="true"></u>'}<span>오늘의 걸음</span><small>${z?'오늘 완료':'3구절 풀기'}</small></button>`};
 function road(){const go=RD.see<RD.n,p=posOf(RD.n);S={view:'road',p:go?p-1:p===LAP&&!doneToday()?0:p,go};draw();scrollTo(0,0);look();if(go)stride();else claim()}
 const RB=k=>k<8?1:k<17?4:7,RF=['마리아','삭개오','룻','아모스','글로바','베드로'].map(n=>CA[0].findIndex(c=>c[0]===n));
-// 시험용 앱에서만 보이는 단추: 기다리지 않고 걸어 본다. 스토어 앱과 웹에서는 나오지 않는다
+// 기다리지 않고 걸어 보는 시험 단추. 평소에는 숨어 있고, 시험용 앱의 설정에서 버전을 다섯 번 누르면 앱을 끌 때까지 보인다
+let tst=0;
 const TEST=(()=>{try{return !!window.EmmausApp?.test?.()}catch{return false}})();
-function testWalk(k){if(!TEST||S.go)return;if(k==='0'){Object.assign(RD,{n:0,d:0,see:0,on:[],at:[],gift:''});M.xh=0;save();cloudNow();return road()}
+function testWalk(k){if(!TEST||tst<5||S.go)return;if(k==='0'){Object.assign(RD,{n:0,d:0,see:0,on:[],at:[],gift:''});M.xh=0;save();cloudNow();return road()}
   const c=k==='5'?5-RD.n%5:1,d=RD.d;for(let i=0;i<c;i++){RD.d=dayNo();grant(++RD.n)}RD.d=d;RD.see=RD.n-1;save();road()}
 function paintRoad(){
   const p=S.p,lap=S.go?lapOf(RD.n):p?lapOf(RD.n):Math.floor(RD.n/LAP)+1,z=doneToday(),nx=[5,10,15,20,25].find(x=>x>p),g=nx&&giftAt(lap,nx);
@@ -710,7 +711,7 @@ function paintRoad(){
     trail(LAP+1,86,p,[0,1,2,3,4].map(i=>post(i*5+2,86,`${i*5+5}걸음 · ${giftName(giftAt(lap,i*5+5))}`)).join('')+
       span(0,LAP+1).map(k=>{const gf=k&&k%5===0,on=k<=p;return `<div class="n sp ${gf?on?'g1':'g0':on?'s1':'s0'}" ${spot(k,86)}>${k===p?pals(k):''}<i>${gf?'':k||''}</i><span><b>${k===0?'예루살렘':k===LAP?'엠마오':gf?`${k}걸음`:''}</b></span></div>`}).join(''),RB,i=>RF[(i/5|0)%RF.length])+
     `<div class="eve" style="opacity:${(p/LAP*.34).toFixed(2)}"></div>
-    ${TEST?'<div class="tst"><b>시험용</b><button data-tw="1">한 걸음</button><button data-tw="5">다음 선물까지</button><button data-tw="0">처음부터</button></div>':''}<div class="sides"><button class="sd" data-a="bag"><img src="${SP.pack[2]}" width="30" height="31" alt="">보따리</button><span class="gapx"></span>${sd('data-mv="-1"','l','이전')}${sd('data-mv="1"','r','다음')}</div>
+    ${TEST&&tst>4?'<div class="tst"><b>시험용</b><button data-tw="1">한 걸음</button><button data-tw="5">다음 선물까지</button><button data-tw="0">처음부터</button></div>':''}<div class="sides"><button class="sd" data-a="bag"><img src="${SP.pack[2]}" width="30" height="31" alt="">보따리</button><span class="gapx"></span>${sd('data-mv="-1"','l','이전')}${sd('data-mv="1"','r','다음')}</div>
     <div class="dock">${z?`<p class="rested"><b>오늘 걸음을 마쳤어요</b>내일 새 말씀으로 만나요</p><button data-a="today">한 번 더</button>`:'<button class="go" data-a="today">오늘의 말씀 풀기</button>'}</div>`}
 async function stride(){
   const me=S,n=RD.n,to=posOf(n),end=()=>{if(S!==me)return;RD.see=n;save();S.p=to;S.go=false;draw();look();present(n)};
@@ -780,7 +781,7 @@ const ver=()=>{try{const v=window.EmmausApp?.version?.();return v?`<i class="vr"
 const drawSet=()=>{const g=(t,k,l,v)=>`<fieldset><legend>${t}</legend><div class="seg" style="grid-template-columns:repeat(${l.length},minmax(0,1fr))">${l.map((x,i)=>`<button data-k="${k}" data-v="${i}" aria-pressed="${i===v}">${x}</button>`).join('')}</div></fieldset>`;
   D.innerHTML=`<h2>설정<small>본문: 성경전서 개역한글판${ver()}</small></h2>${g('글자 크기','fs',FS.map(x=>x[0]),M.fs)}${g('말씀 글꼴','ff',FF,M.ff)}<fieldset><legend>미리 보기</legend><div class="card"><p class="v">나의 <span class="b ok">목자</span>시니</p></div></fieldset>${g('배경 움직임','fx',['끄기','켜기'],M.fx)}${g('배경 음악','mus',['끄기','작게','보통'],M.mus)}${g('효과음','snd',['끄기','켜기'],+M.snd)}<div class="endrow">${acct()?.ready?`<button data-k="bk">기록 백업</button>`:''}<button class="go" data-k="x">닫기</button></div>`};
 function openSet(){drawSet();D.showModal()}
-D.addEventListener('click',e=>{if(e.target===D)return D.close();const b=e.target.closest('button');if(!b)return;const {k,v}=b.dataset;if(k==='x')return D.close();if(k==='bk'){D.close();gate();return}
+D.addEventListener('click',e=>{if(e.target===D)return D.close();if(TEST&&e.target.closest('.vr')&&++tst===5){e.target.closest('.vr').textContent=' · 시험 단추 켜짐'}const b=e.target.closest('button');if(!b)return;const {k,v}=b.dataset;if(k==='x')return D.close();if(k==='bk'){D.close();gate();return}
   M[k]=k==='snd'?v==='1':+v;save();look2();D.querySelectorAll(`[data-k=${k}]`).forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===v));
   // 미리 보기는 글자 크기·글꼴을 바꿀 때만 반응한다
   if(k==='fs'||k==='ff'){const p=D.querySelector('.card .b');p.style.animation='none';p.offsetWidth;p.style.animation=''}
