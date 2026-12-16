@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 로그인과 기록 백업에만 쓴다. 게임과 성경 본문은 앱 안에 있어 인터넷 없이도 된다 -->
+    <!-- 로그인과 기록 백업, 새 게임 파일 확인에 쓴다. 게임과 성경 본문은 앱 안에 있어 인터넷 없이도 된다 -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 하루 한 번 알림. 사용자가 켤 때 허락을 받고, 폰을 다시 켜면 알림 시간을 다시 맞춘다 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="true"
@@ -25,6 +29,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <receiver
+            android:name=".Reminder"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
         <!-- 말씀 카드 그림을 다른 앱에 건넬 때만 쓴다 -->
         <provider
             android:name="androidx.core.content.FileProvider"

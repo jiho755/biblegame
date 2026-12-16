@@ -1,5 +1,6 @@
 package com.jiho.emmausgil;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ClipData;
@@ -12,6 +13,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.util.Base64;
 import android.view.View;
 import android.view.WindowInsets;
@@ -49,6 +51,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private Backup backup;
     private long lastBack;
+    private boolean toRoad;
+    private int wanted = -1;
     private long lastCheck;
     private Updates updates;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -56,6 +60,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        toRoad = state == null && getIntent().getBooleanExtra(Reminder.OPEN_ROAD, false);
         root = new FrameLayout(this);
         root.setBackgroundColor(getColor(R.color.back));
         // 상태 표시줄·아래 버튼·키보드가 게임을 가리지 않게 그만큼 안쪽으로 들인다
@@ -109,6 +114,27 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         web.loadUrl(HOME);
+    }
+
+    /** 앱이 떠 있을 때 알림을 누르면 오늘의 걸음 길로 간다. */
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (i.getBooleanExtra(Reminder.OPEN_ROAD, false)) tell("appRoad", "");
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        super.onRequestPermissionsResult(code, names, results);
+        if (code != 7 || wanted < 0) return;
+        boolean ok = Reminder.allowed(this);
+        Reminder.set(this, ok, wanted);
+        wanted = -1;
+        tell("appAlarm", ok ? "true" : "false");
+    }
+
+    private void tell(String name, String value) {
+        if (!isDestroyed()) web.evaluateJavascript("window." + name + "&&window." + name + "(" + value + ")", null);
     }
 
     private boolean debuggable() {
@@ -177,6 +203,49 @@ public class MainActivity extends Activity {
                 updates.healthy();
                 findUpdate();
             });
+        }
+
+        /** 알림을 눌러 앱을 열었는지. 한 번만 참을 준다. */
+        @JavascriptInterface
+        public boolean fromAlarm() {
+            boolean b = toRoad;
+            toRoad = false;
+            return b;
+        }
+
+        @JavascriptInterface
+        public String alarm() {
+            boolean ok = Reminder.allowed(MainActivity.this);
+            return "{\"on\":" + (ok && Reminder.on(MainActivity.this))
+                    + ",\"minute\":" + Reminder.minute(MainActivity.this) + "}";
+        }
+
+        /** 알림을 켜거나 끈다. 허락이 필요하면 폰의 허락 창을 띄우고, 결과는 appAlarm으로 알린다. */
+        @JavascriptInterface
+        public void setAlarm(boolean on, int minute) {
+            runOnUiThread(() -> {
+                if (!on || Reminder.allowed(MainActivity.this)) {
+                    Reminder.set(MainActivity.this, on, minute);
+                    tell("appAlarm", "true");
+                } else if (Build.VERSION.SDK_INT >= 33) {
+                    wanted = minute;
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 7);
+                } else {
+                    tell("appAlarm", "false");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void testAlarm() {
+            if (debuggable()) Reminder.ring(MainActivity.this, true);
+        }
+
+        /** 알림을 막아 둔 사람이 풀 수 있게 폰의 알림 설정을 연다. */
+        @JavascriptInterface
+        public void alarmSettings() {
+            runOnUiThread(() -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())));
         }
 
         @JavascriptInterface
@@ -325,6 +394,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        Reminder.dismiss(this);
         if (lastCheck != 0) findUpdate();
     }
 
