@@ -1,0 +1,231 @@
+package com.jiho.emmausgil;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.graphics.Insets;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.WindowInsets;
+import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+import android.window.OnBackInvokedDispatcher;
+
+import org.json.JSONObject;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+
+/** 엠마오길: 앱 안에 든 게임(www 폴더)을 보여 주는 화면 하나짜리 앱. */
+public class MainActivity extends Activity {
+    // 앱 안의 파일에 붙이는 주소. 실제 인터넷 주소가 아니라 이 앱 안에서만 쓰인다
+    private static final String HOST = "appassets.androidplatform.net";
+    private static final String HOME = "https://" + HOST + "/index.html";
+
+    private FrameLayout root;
+    private WebView web;
+    private Backup backup;
+    private long lastBack;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(getColor(R.color.back));
+        // 상태 표시줄·아래 버튼·키보드가 게임을 가리지 않게 그만큼 안쪽으로 들인다
+        root.setOnApplyWindowInsetsListener((v, in) -> {
+            if (Build.VERSION.SDK_INT >= 30) {
+                Insets b = in.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                v.setPadding(b.left, b.top, b.right, b.bottom);
+                return WindowInsets.CONSUMED;
+            }
+            v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(),
+                    in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+            return in.consumeSystemWindowInsets();
+        });
+        setContentView(root);
+        backup = new Backup(this, (kind, data) -> web.evaluateJavascript(
+                "window.appCloud&&window.appCloud(" + JSONObject.quote(kind) + "," + data + ")", null));
+        openGame();
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
+        }
+    }
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    private void openGame() {
+        web = new WebView(this);
+        web.setBackgroundColor(getColor(R.color.back));
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
+        // 길게 눌렀을 때 글자가 선택되거나 진동이 울리지 않게 한다 (어려움 단계의 입력칸은 그대로)
+        web.setOnLongClickListener(v ->
+                web.getHitTestResult().getType() != WebView.HitTestResult.EDIT_TEXT_TYPE);
+        web.setHapticFeedbackEnabled(false);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        // 글자 크기는 게임 설정에서 고른다. 폰 글자 크기까지 겹치면 화면이 깨진다
+        s.setTextZoom(100);
+
+        web.addJavascriptInterface(new Bridge(), "EmmausApp");
+        web.setWebViewClient(new Files());
+        root.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        web.loadUrl(HOME);
+    }
+
+    /** 게임(자바스크립트)이 부르는 기능. 이 앱 안의 파일만 열리므로 다른 사이트는 쓸 수 없다. */
+    private final class Bridge {
+        private final SharedPreferences p = getSharedPreferences("progress", MODE_PRIVATE);
+
+        @JavascriptInterface
+        public String load() {
+            return p.getString("save", "{}");
+        }
+
+        /** 로그인하지 않아도 구글 계정 자동 백업에 들어가는 저장소에 한 벌 더 둔다. */
+        @JavascriptInterface
+        public void save(String json) {
+            if (json != null && json.startsWith("{")) p.edit().putString("save", json).apply();
+        }
+
+        @JavascriptInterface
+        public String account() {
+            return backup.account();
+        }
+
+        @JavascriptInterface
+        public void login() {
+            ui(backup::login);
+        }
+
+        @JavascriptInterface
+        public void logout() {
+            ui(backup::logout);
+        }
+
+        @JavascriptInterface
+        public void erase() {
+            ui(backup::erase);
+        }
+
+        @JavascriptInterface
+        public void pull() {
+            ui(backup::pull);
+        }
+
+        @JavascriptInterface
+        public void push(String json, double at) {
+            ui(() -> backup.push(json, at));
+        }
+
+        private void ui(Runnable r) {
+            runOnUiThread(() -> {
+                if (backup.ready()) r.run();
+            });
+        }
+    }
+
+    /** 앱 안의 파일만 열어 주고, 다른 주소는 모두 막는다. */
+    private final class Files extends WebViewClient {
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl();
+            if ("blob".equals(u.getScheme()) || "data".equals(u.getScheme())) return null;
+            String path = u.getPath();
+            if (HOST.equals(u.getHost()) && path != null && path.length() > 1 && !path.contains("..")) {
+                try {
+                    String type = type(path);
+                    return new WebResourceResponse(type,
+                            type.startsWith("image") || type.startsWith("font") ? null : "utf-8",
+                            getAssets().open(path.substring(1)));
+                } catch (IOException ignored) {
+                    // 아래에서 404로 답한다
+                }
+            }
+            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null,
+                    new ByteArrayInputStream(new byte[0]));
+        }
+
+        private String type(String p) {
+            if (p.endsWith(".html")) return "text/html";
+            if (p.endsWith(".json")) return "application/json";
+            if (p.endsWith(".png")) return "image/png";
+            if (p.endsWith(".woff2")) return "font/woff2";
+            return "application/octet-stream";
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+            return !HOST.equals(r.getUrl().getHost());
+        }
+
+        /** 폰 메모리가 모자라 화면 엔진이 꺼지면 앱이 죽지 않고 게임을 다시 연다. */
+        @Override
+        public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+            root.removeView(v);
+            v.destroy();
+            openGame();
+            return true;
+        }
+    }
+
+    /** 뒤로 가기: 게임 안에서 한 단계 뒤로. 첫 화면이면 두 번 눌러야 끝난다. */
+    private void goBack() {
+        web.evaluateJavascript("!!(window.appBack&&window.appBack())", done -> {
+            if ("true".equals(done)) return;
+            long now = SystemClock.elapsedRealtime();
+            if (now - lastBack < 2000) {
+                finish();
+            } else {
+                lastBack = now;
+                Toast.makeText(this, "한 번 더 누르면 끝나요", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    @SuppressLint("GestureBackNavigation")
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() {
+        goBack();
+    }
+
+    @Override
+    protected void onPause() {
+        web.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        web.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        root.removeView(web);
+        web.destroy();
+        super.onDestroy();
+    }
+}

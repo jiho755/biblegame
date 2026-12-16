@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "561590552899",
+    "project_id": "emmausgil",
+    "storage_bucket": "emmausgil.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:561590552899:android:f199349b57788246f447f6",
+        "android_client_info": {
+          "package_name": "com.jiho.emmausgil"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "561590552899-2p58a8smsaocvf0t83guj5s30nn6ov2r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jiho.emmausgil",
+            "certificate_hash": "563e263a8abec9aa9524bdb5f189b4c157dfe871"
+          }
+        },
+        {
+          "client_id": "561590552899-1ijv36aipdm5dbvh1optcbcv6ap9340s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsVSUXVWVCFjMuMSNHlqOL70oQ4poHmGU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "561590552899-1ijv36aipdm5dbvh1optcbcv6ap9340s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

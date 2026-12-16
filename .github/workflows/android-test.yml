@@ -1,0 +1,46 @@
+name: 시험용 앱(APK) 만들기
+
+# main에 올릴 때마다 폰에 바로 설치할 수 있는 시험용 APK를 만든다
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-test
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build test APK
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          gradle -p android assembleDebug --no-daemon --stacktrace
+          cp android/app/build/outputs/apk/debug/app-debug.apk emmausgil-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emmausgil-test-apk
+          path: emmausgil-test.apk
+      - name: Publish as the latest test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete test-latest --yes --cleanup-tag || true
+          gh release create test-latest emmausgil-test.apk \
+            --title "엠마오길 시험용 앱 (최신)" \
+            --notes "빌드 번호 ${{ github.run_number }}. 폰에서 emmausgil-test.apk를 눌러 설치하세요. 새 버전은 그대로 덮어쓰면 기록이 이어집니다." \
+            --prerelease

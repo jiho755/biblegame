@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 자기 기록만 읽고 쓰고 지울 수 있다. 나머지는 모두 막힌다
+    match /saves/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['save', 'at'])
+        && request.resource.data.save is string && request.resource.data.save.size() < 400000
+        && request.resource.data.at is int;
+    }
+  }
+}
