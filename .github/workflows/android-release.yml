@@ -54,7 +54,7 @@ jobs:
           grep -E 'package=|versionCode|versionName|SdkVersion|uses-permission|debuggable' "$M"
           if grep -q 'debuggable="true"' "$M"; then echo "::error::시험용 설정으로 만들어졌어요"; exit 1; fi
           echo "== 게임이 부르는 기능"
-          cat _aab/base/dex/*.dex | strings > dex.txt
+          cat _aab/base/dex/*.dex | strings -n 2 > dex.txt
           for m in $(grep -A2 '@JavascriptInterface' -r android/app/src/main/java --include=*.java -h | grep -oE 'public [a-zA-Z]+ [a-zA-Z]+\(' | grep -oE '[a-zA-Z]+\($' | tr -d '('); do grep -qx ".\?$m" dex.txt || { echo "::error::$m 기능이 빠졌어요"; exit 1; }; echo -n "$m "; done; echo
           strings _aab/base/resources.pb | grep -q default_web_client_id || { echo "::error::구글 로그인 값이 빠졌어요"; exit 1; }
           ls -l emmausgil.aab
