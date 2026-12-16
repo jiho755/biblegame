@@ -198,7 +198,7 @@ button.b.no{--f:var(--bad);box-shadow:0 -3px 0 var(--f),0 3px 0 var(--f),-3px 0 
 .bagp{margin:8px 2px 10px;padding:7px 10px;background:var(--pap);border:3px solid var(--ol);font-size:16px;line-height:1.4;text-align:center}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .tile{min-height:116px;padding:8px 3px 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:17px;line-height:1.15}.tile img{image-rendering:pixelated;width:auto;margin:auto 0}.tile small{font-size:13px;color:#ffe9c2}.tile:disabled{--c:#5d3d22;--e:#3f2813;--hi:#70492a;background:var(--c);color:#c9ab83;opacity:1}.tile:disabled small{color:#d9bd95}.dark{filter:brightness(0);opacity:.45}
 .tile.cd{min-height:0;padding:4px 4px 8px;justify-content:flex-start}.tile canvas,.qm{display:grid;place-items:center;width:100%;aspect-ratio:150/118;image-rendering:pixelated;border:3px solid var(--ol)}.qm{background:#3f2813;font-size:28px;color:#9a7852}
-.tiles.st5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:12px 8px;background:var(--pap);border:3px solid var(--ol)}.stp{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.stp img{width:100%;max-width:60px;image-rendering:pixelated}.stp small{font-size:12px;white-space:nowrap}.stp.no b{display:grid;place-items:center;width:100%;max-width:56px;aspect-ratio:1;border:3px dashed #a98a66;border-radius:50%;color:#8a6a46;font-size:18px}
+.tiles.st5{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 5px;padding:11px 7px 9px;background:var(--pap);border:3px solid var(--ol)}.stp{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.stp img{width:100%;max-width:60px;image-rendering:pixelated}.stp small{font-size:12px;white-space:nowrap}.stp.no b{display:grid;place-items:center;width:100%;max-width:60px;aspect-ratio:1;border:3px dashed #a98a66;border-radius:50%;color:#8a6a46;font-size:18px}
 main>.sign{margin-top:18px}
 /* 시작 화면(로딩)과 기록 백업 화면 */
 #boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#3a2350 url(dusk.png) 50% 100%/max(480px,100%) auto no-repeat;image-rendering:pixelated;color:#fff3d4;text-align:center;font-family:Galm,"Gowun Dodum",sans-serif;transition:opacity .45s steps(5)}
@@ -721,7 +721,7 @@ async function stride(){
   await new Promise(f=>{const go=t=>{if(gone())return f();const p=skip?1:Math.min(1,Math.max(0,(t-t0)/T));put(to-1+p);cr.step(t-t0);const w=js('w'+Math.floor(Math.max(0,t-t0)/130)%4);if(man.getAttribute('src')!==w)man.src=w;p<1?requestAnimationFrame(go):f()};requestAnimationFrame(go)});
   if(gone())return;cr.step(0);man.src=js('jjoy');man.style.animation='hop .5s steps(5)';const b=N_[to];b.className='n sp '+(to%5?'s1':'g1');burst(b,14);beep(523,659,784);await rest(900);end()}
 // 선물 창
-const G1=document.getElementById('gift'),dateOf=d=>{const t=new Date(d*864e5);return `${t.getUTCMonth()+1}월 ${t.getUTCDate()}일`};
+const G1=document.getElementById('gift'),dateOf=d=>{const t=new Date(d*864e5);return `${t.getUTCMonth()+1}.${t.getUTCDate()}`};
 const openGift=(h,body,acts)=>{G1.innerHTML=`<h2>${h}</h2>${body}<p class="g-msg" aria-live="polite"></p><div class="endrow">${acts||''}<button class="go" data-k="x">좋아요</button></div>`;G1.next=null;if(!G1.open)G1.showModal();G1.scrollTop=0};
 G1.addEventListener('close',()=>{const f=G1.next;G1.next=null;f?.()});
 // 도착 선물: 도착 카드를 닫으면 이어서 나온다. 닫으면 지도에 새 동행이 나타난다
@@ -765,7 +765,7 @@ function paintBag(){const got=CARD.filter((c,i)=>hasCard(i)).length;
   <h2 class="sign">말씀 카드 ${got} / ${CARD.length}</h2>
   <div class="tiles">${CARD.map(([r],i)=>hasCard(i)?`<button class="tile cd" data-card="${i}" aria-label="${r} 카드 보기"><canvas width="150" height="118" data-i="${i}"></canvas><small>${r.replace('누가복음','누가')}</small></button>`:`<button class="tile cd" disabled><span class="qm">?</span><small>${i>2?`${(i/3|0)+1}번째 길 `:''}${[10,20,25][i%3]}걸음</small></button>`).join('')}</div>
   <h2 class="sign">엠마오 도장 ${RD.at.length}</h2>
-  <div class="tiles st5">${span(0,Math.max(5,RD.at.length)).map(i=>RD.at[i]?`<div class="stp"><img src="${SP.stamp[2]}" alt="${i+1}번째 도장"><small>${dateOf(RD.at[i])}</small></div>`:`<div class="stp no"><b>${i+1}</b><small>아직</small></div>`).join('')}</div>
+  <div class="tiles st5">${span(0,Math.ceil(Math.max(1,RD.at.length)/6)*6).map(i=>RD.at[i]?`<div class="stp"><img src="${SP.stamp[2]}" alt="${i+1}번째 도장"><small>${dateOf(RD.at[i])}</small></div>`:`<div class="stp no"><b>${i+1}</b><small>아직</small></div>`).join('')}</div>
   <div class="gap" style="margin-top:18px"><button class="go" data-a="road">길로 돌아가기</button></div>`;
   $.querySelectorAll('canvas').forEach(e=>cardArt(e.getContext('2d'),+e.dataset.i,1,0,0).catch(()=>{}))}
 // 자정을 넘겨 돌아오면 새 하루로 바꿔 보여 준다
