@@ -2,6 +2,7 @@ package com.jiho.emmausgil;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.ActivityNotFoundException;
 import android.content.SharedPreferences;
@@ -10,6 +11,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.Base64;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -23,9 +25,12 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
 
+import androidx.core.content.FileProvider;
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 
 /** 엠마오길: 앱 안에 든 게임(www 폴더)을 보여 주는 화면 하나짜리 앱. */
@@ -126,6 +131,30 @@ public class MainActivity extends Activity {
                     Toast.makeText(MainActivity.this, "인터넷 브라우저를 찾지 못했어요", Toast.LENGTH_SHORT).show();
                 }
             });
+        }
+
+        /** 말씀 카드 그림과 말씀을 다른 앱(카카오톡 등)으로 보낸다. 그림은 임시 폴더의 파일 하나만 덮어쓴다. */
+        @JavascriptInterface
+        public void share(String png, String text) {
+            int at = png == null ? -1 : png.indexOf("base64,");
+            if (at < 0) return;
+            try {
+                File dir = new File(getCacheDir(), "cards");
+                if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("폴더를 만들지 못함");
+                File f = new File(dir, "emmausgil-card.png");
+                try (FileOutputStream o = new FileOutputStream(f)) {
+                    o.write(Base64.decode(png.substring(at + 7), Base64.DEFAULT));
+                }
+                Uri uri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".cards", f);
+                Intent send = new Intent(Intent.ACTION_SEND).setType("image/png")
+                        .putExtra(Intent.EXTRA_STREAM, uri)
+                        .putExtra(Intent.EXTRA_TEXT, text)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                send.setClipData(ClipData.newRawUri(null, uri));
+                runOnUiThread(() -> startActivity(Intent.createChooser(send, "말씀 카드 보내기")));
+            } catch (IOException | IllegalArgumentException e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "카드를 보내지 못했어요", Toast.LENGTH_SHORT).show());
+            }
         }
 
         @JavascriptInterface
