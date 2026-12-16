@@ -802,19 +802,22 @@ function more(msg=''){const s=shop(),p=s?.price.no_ads;
   openGift(`힌트 ${ADD3}개 더 받기`,`<div class="bellb"><p>짧은 광고를 끝까지 보면<br>힌트 ${ADD3}개를 드려요</p>${p?`<button class="ware" data-buy="shop"><span>광고 없이 힌트 무제한</span><b>${p}</b></button>`:''}${S.lv===2?'<button class="ware" data-buy="answer"><span>정답 보기</span><b>0점</b></button>':''}</div>`,'<button data-k="x">닫기</button>');
   const g=G1.querySelector('.go');delete g.dataset.k;g.dataset.buy='ad';g.textContent='광고 보기';G1.querySelector('.g-msg').textContent=msg}
 window.appAd=x=>{adOn=false;const here=G1.open&&G1.querySelector('[data-buy=ad]');if(x==='ok'){give();if(here)G1.close();if(S.view==='play'){S.msg=`힌트 ${ADD3}개를 받았어요`;draw()}}else if(here)more(x==='no'?'광고를 끝까지 봐야 힌트를 받을 수 있어요':'지금은 보여 드릴 광고가 없어요. 잠시 뒤에 다시 눌러 주세요')};
-function store(msg=''){const s=shop();if(!s)return;const P=s.price,any=Object.keys(P).length;
+let lastShop='',lastNo=false;
+function store(msg=''){const s=shop();if(!s)return;lastShop=JSON.stringify(s);lastNo=s.noads;const P=s.price,any=Object.keys(P).length;
   openGift('엠마오길 후원',`<div class="bellb"><button class="ware big" data-buy="no_ads" ${s.noads||!P.no_ads?'disabled':''}><span>광고 없애기<small>광고 없이 힌트 무제한!<br>한 번만 사면 돼요</small></span><b>${s.noads?'구매함':P.no_ads||'-'}</b></button>
     ${WARES.map(([id,l,n])=>`<button class="ware" data-buy="${id}" ${P[id]?'':'disabled'}><span>${l}<small>포도송이 ${n}개</small></span><b>${P[id]||'-'}</b></button>`).join('')}
     <small>개발자 지호지음에 보내는 후원이에요.<br>헌금이나 기부금이 아니에요.</small></div>`,'<button data-buy="refresh">구매 복원</button>');
-  G1.querySelector('.go').textContent='닫기';G1.querySelector('.g-msg').textContent=msg||(any?'':'지금은 값을 불러오지 못했어요. 인터넷을 확인해 주세요');G1.querySelector('.g-msg').dataset.s='1';if(!any)EmmausApp.shopRefresh()}
+  G1.querySelector('.go').textContent='닫기';G1.querySelector('.g-msg').textContent=msg||(any?'':'값을 불러오는 중이에요…');if(!any)askPrice()}
+// 값을 아직 못 받았으면 3초마다 여섯 번까지 다시 묻는다. 받으면 appShop(update)가 화면을 새로 그린다
+let asking=0;function askPrice(n=0){if(!n){if(asking)return;asking=1}if(!inStore()||Object.keys(shop()?.price||{}).length){asking=0;return}if(n>5){asking=0;const c=shop()?.code;G1.querySelector('.g-msg').textContent=`구글 플레이에서 값을 받지 못했어요. 인터넷을 확인하고 잠시 뒤에 다시 열어 주세요${c?` (${c})`:''}`;return}EmmausApp.shopRefresh();setTimeout(()=>askPrice(n+1),3000)}
 const inStore=()=>G1.open&&G1.querySelector('[data-buy=refresh]');
 function shopTap(id){if(id==='shop')return store();if(id==='answer'){G1.close();S.val=[...S.ans];S.combo=0;return finish(0)}
   if(id==='ad'){if(adOn)return;adOn=true;G1.querySelector('.g-msg').textContent='광고를 불러오는 중이에요…';return EmmausApp.adShow()}
-  if(id==='refresh'){EmmausApp.shopRefresh();G1.querySelector('.g-msg').textContent='구글 플레이에서 확인했어요';return}
+  if(id==='refresh'){EmmausApp.shopRefresh();G1.querySelector('.g-msg').textContent='구글 플레이에서 확인하고 있어요';if(!Object.keys(shop().price).length)askPrice();else setTimeout(()=>{if(inStore())G1.querySelector('.g-msg').textContent=shop().noads?'광고 없애기를 가지고 계세요':'확인했어요. 되살릴 구매가 없어요'},2500);return}
   if(shop().sham){if(id==='no_ads'){sham=true;if(S.view==='play')draw();return store('시험: 힌트가 무제한이에요')}return thank([id])}EmmausApp.buy(id)}
 function thank(ids){const n=ids.reduce((a,i)=>a+(WARES.find(w=>w[0]===i)?.[2]||0),0);if(!n)return;M.bun+=n;save();const show=()=>{if(!B0.hidden||G1.open&&!inStore())return setTimeout(show,800);beep(523,659,784,1047);openGift('후원해 주셔서 고맙습니다',`<div class="prize"><img src="${SP.b2[2]}" width="${SP.b2[0]*4}" height="${SP.b2[1]*4}" alt=""><b>포도송이 ${n}개</b><small>보내 주신 마음으로 더 좋은 엠마오길을 만들게요</small></div>`);G1.next=()=>{if(S.view==='home')home()}};show()}
 const thanks=()=>{try{const s=window.EmmausApp?.takeThanks?.();if(s)thank(s.split(' '))}catch{}};
-window.appShop=x=>{const was=inStore();if(x==='update'){thanks();if(S.view==='play'&&!S.done)draw();if(inStore()&&was)store(shop()?.noads?'이제 힌트가 무제한이에요. 고맙습니다':'')}else if(was)G1.querySelector('.g-msg').textContent=x==='pending'?'결제를 기다리고 있어요. 끝나면 저절로 드려요':x==='cancel'?'':'구매하지 못했어요. 잠시 뒤에 다시 해 주세요'};
+window.appShop=x=>{const was=inStore();if(x==='update'){thanks();if(S.view==='play'&&!S.done)draw();const s=shop(),now=s&&JSON.stringify(s);if(inStore()&&was&&now!==lastShop)store(s.noads&&!lastNo?'이제 힌트가 무제한이에요. 고맙습니다':'')}else if(was)G1.querySelector('.g-msg').textContent=x==='pending'?'결제를 기다리고 있어요. 끝나면 저절로 드려요':x==='cancel'?'':'구매하지 못했어요. 잠시 뒤에 다시 해 주세요'};
 // 자정을 넘겨 돌아오면 새 하루로 바꿔 보여 준다
 let lastDay=dayNo();document.addEventListener('visibilitychange',()=>{if(document.hidden||dayNo()===lastDay)return;lastDay=dayNo();if(S.view==='home'){draw();look()}else if(S.view==='road'&&!S.go&&!G1.open)road()});
 {const u=n=>`url(${SP[n][2]})!important`,e=document.createElement('style');e.textContent=['s0:sto0','s1:sto1','g0:pack','g1:pack1'].map(x=>{const [a,b]=x.split(':');return `.n.sp.${a} i{background-image:${u(b)}}`}).join('');document.head.append(e)}

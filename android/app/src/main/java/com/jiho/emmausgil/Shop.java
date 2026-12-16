@@ -41,6 +41,8 @@ final class Shop {
     private final BillingClient client;
     private final Consumer<String> tell;
     private final Map<String, ProductDetails> items = new HashMap<>();
+    private int failed;
+    private String code = "";
 
     /** tell에는 "update"(값이나 가진 것이 바뀜), "cancel", "pending", "fail"이 온다. */
     Shop(Activity activity, Consumer<String> tell) {
@@ -84,7 +86,15 @@ final class Shop {
             client.queryProductDetailsAsync(
                     QueryProductDetailsParams.newBuilder().setProductList(ask).build(),
                     (r, found) -> main.post(() -> {
-                        if (!ok(r)) return;
+                        if (!ok(r)) {
+                            // 잠깐 끊긴 것이면 스스로 다시 묻는다: 2, 4, 8, 16, 32초 뒤
+                            code = "P" + r.getResponseCode();
+                            if (failed < 5) main.postDelayed(this::refresh, 2000L << failed++);
+                            return;
+                        }
+                        failed = 0;
+                        code = found.getUnfetchedProductList().isEmpty() ? ""
+                                : "U" + found.getUnfetchedProductList().get(0).getStatusCode();
                         for (ProductDetails d : found.getProductDetailsList()) items.put(d.getProductId(), d);
                         tell.accept("update");
                     }));
@@ -184,7 +194,7 @@ final class Shop {
                 ProductDetails.OneTimePurchaseOfferDetails d = e.getValue().getOneTimePurchaseOfferDetails();
                 if (d != null) price.put(e.getKey(), d.getFormattedPrice());
             }
-            o.put("noads", noAds()).put("price", price);
+            o.put("noads", noAds()).put("price", price).put("code", code);
         } catch (JSONException e) {
             return "{\"noads\":false,\"price\":{}}";
         }
@@ -192,6 +202,7 @@ final class Shop {
     }
 
     void close() {
+        main.removeCallbacksAndMessages(null);
         client.endConnection();
     }
 }
