@@ -724,11 +724,11 @@ const openGift=(h,body,acts)=>{G1.innerHTML=`<h2>${h}</h2>${body}<p class="g-msg
 G1.addEventListener('close',()=>{const f=G1.next;G1.next=null;f?.()});
 // 도착 선물: 도착 카드를 닫으면 이어서 나온다. 닫으면 지도에 새 동행이 나타난다
 function claim(){const m=MATES.find(x=>x[0]===RD.gift);if(!m)return;RD.on=[...RD.on.filter(x=>x!==m[0]),m[0]].slice(-2);RD.gift='';save();beep(523,659,784,1047);
-  const s=SP[MP[m[0]][0]]||SP[MP[m[0]][0]+0],k=s[1]>30?4:6;openGift('선물을 획득하였습니다',`<div class="prize"><img src="${s[2]}" width="${s[0]*k}" height="${s[1]*k}" alt=""><b>${m[1]}</b><small>${m[2]||'이제 지도에서 함께 걸어요'}</small></div>`);
+  const s=SP[MP[m[0]][0]]||SP[MP[m[0]][0]+0],k=s[1]>30?4:6;openGift('선물을 획득했어요',`<div class="prize"><img src="${s[2]}" width="${s[0]*k}" height="${s[1]*k}" alt=""><b>${m[1]}</b><small>${m[2]||'이제 지도에서 함께 걸어요'}</small></div>`);
   G1.next=()=>{if(S.view==='road'&&!S.go){draw();look();burst($.querySelector(`.m-${m[0]}`),14)}}}
 function present(n){const p=posOf(n),lap=lapOf(n),g=giftAt(lap,p);if(!g)return;beep(523,659,784,1047);
   const gets=[g.b&&`<li><img src="${SP.b2[2]}" alt="">포도송이 ${g.b}개</li>`,g.h&&`<li><b class="hn">${g.h}</b>여분 힌트 ${g.h}개<small>힌트가 모자랄 때 이어서 쓸 수 있어요</small></li>`,g.end&&`<li><img src="${SP.stamp[2]}" alt="">${nth(RD.at.length)} 엠마오 도장</li>`].filter(Boolean).join('');
-  const i=g.c,c=i!=null;openGift(g.end?'엠마오에 도착했어요!':c?'말씀 카드를 받았어요':'선물을 획득하였습니다',`${c?'<canvas class="cardv" role="img"></canvas>':`<img class="pk" src="${SP.pack1[2]}" alt="">`}${gets?`<ul class="gets">${gets}</ul>`:''}`,c?`<button data-send="${i}">보내기</button>`:'');if(c)drawCard(G1.querySelector('canvas'),i);if(g.m)G1.next=claim}
+  const i=g.c,c=i!=null;openGift(g.end?'엠마오에 도착했어요!':c?'말씀 카드를 받았어요':'선물을 획득했어요',`${c?'<canvas class="cardv" role="img"></canvas>':`<img class="pk" src="${SP.pack1[2]}" alt="">`}${gets?`<ul class="gets">${gets}</ul>`:''}`,c?`<button data-send="${i}">보내기</button>`:'');if(c)drawCard(G1.querySelector('canvas'),i);if(g.m)G1.next=claim}
 const showCard=i=>{if(!hasCard(i))return;openGift('말씀 카드','<canvas class="cardv" role="img"></canvas>',`<button data-send="${i}">보내기</button>`);drawCard(G1.querySelector('canvas'),i)};
 G1.addEventListener('click',e=>{if(e.target===G1)return G1.close();const b=e.target.closest('button');if(!b)return;b.dataset.k?G1.close():sendCard(+b.dataset.send)});
 // 카드 그림: 게임 속 그림 조각을 도화지에 놓아 그린다. 한 조각이 화면의 두 점
