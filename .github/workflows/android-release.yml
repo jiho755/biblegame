@@ -44,6 +44,17 @@ jobs:
           gradle -p android bundleRelease --no-daemon --stacktrace
           cp android/app/build/outputs/bundle/release/app-release.aab emmausgil.aab
           jarsigner -verify emmausgil.aab | head -3
+      - name: 스토어에 올려도 되는지 확인
+        run: |
+          unzip -q -o emmausgil.aab -d _aab
+          echo "== 게임 파일"; head -1 _aab/base/assets/files.txt; cmp _aab/base/assets/index.html www/index.html
+          echo "== 광고 번호"; strings _aab/base/resources.pb | grep -oE 'ca-app-pub-[0-9]+[~/][0-9]+' | sort -u
+          if strings _aab/base/resources.pb | grep -q 3940256099942544; then echo "::error::시험용 광고 번호가 들어 있어요"; exit 1; fi
+          echo "== 설정"; M=$(find android/app/build/intermediates/merged_manifests/release -name AndroidManifest.xml | head -1)
+          grep -E 'package=|versionCode|versionName|SdkVersion|uses-permission|debuggable' "$M"
+          if grep -q 'debuggable="true"' "$M"; then echo "::error::시험용 설정으로 만들어졌어요"; exit 1; fi
+          echo "== 네이티브 파일(16KB 정렬)"
+          find _aab -name '*.so' | while read f; do echo "$f $(readelf -lW "$f" | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"; done
       - uses: actions/upload-artifact@v4
         with:
           name: emmausgil-aab
