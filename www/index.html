@@ -192,6 +192,7 @@ button.b.no{--f:var(--bad);box-shadow:0 -3px 0 var(--f),0 3px 0 var(--f),-3px 0 
 .sd img{image-rendering:pixelated}.rested{flex:3;margin:0;min-height:72px;padding:6px 8px 8px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#5a3a20;border:4px solid var(--ol);color:#f3dcb2;font-size:15px;line-height:1.35}.rested b{font-size:18px;color:#fff3d4}.tst{display:flex;align-items:center;gap:6px;margin:auto 0 8px;padding:6px;background:#2b1c14d9;color:#ffd87e;font-size:14px}.tst b{flex:none;padding:0 2px}.tst button{flex:1 1 auto;min-height:44px;padding:2px 4px 6px;font-size:15px;white-space:nowrap}.tst+.sides{margin-top:0}.flat main>.tst button{pointer-events:auto}.rested+button{flex:1.3;font-size:18px;white-space:nowrap;padding-inline:4px}
 #gift{width:min(90vw,380px);max-height:94dvh;overflow:auto;padding:16px 14px 18px;border:4px solid var(--ol);background:var(--wd);box-shadow:inset 0 5px 0 var(--wh),inset 0 -6px 0 var(--wl);color:#fff3d4;text-align:center}#gift::backdrop{background:#140c08b0}#gift h2{margin:2px 0 12px;font-size:24px;line-height:1.2;text-shadow:2px 2px 0 var(--ol)}
 .cardv{display:block;width:min(100%,290px,calc((94dvh - 270px)*.708));min-width:170px;height:auto;margin:0 auto}.cardv:has(+.gets){min-width:140px;width:min(100%,290px,calc((94dvh - 344px)*.708))}.pk{display:block;margin:-34px auto 0;width:120px;height:auto;image-rendering:pixelated}
+.prize{padding:20px 12px 14px;background:radial-gradient(circle at 50% 42%,#fff6cf 0 18%,#fbe9b0 19% 34%,#f6ebcb 35%);border:4px solid var(--ol);color:#2f1a08}.prize img{display:block;margin:0 auto 12px;max-width:100%;max-height:44dvh;object-fit:contain;image-rendering:pixelated;animation:hop .5s steps(5) 2}.prize b{display:block;font-size:24px;line-height:1.25}.prize small{display:block;margin-top:5px;font-size:15px;line-height:1.4;color:#6b4a2c}
 .gets{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.gets li{display:grid;grid-template-columns:46px 1fr;align-items:center;column-gap:10px;padding:6px 10px 7px;background:#f6ebcb;border:3px solid var(--ol);color:#2f1a08;font-size:17px;line-height:1.25;text-align:left}.gets li>img,.gets li>.hn{grid-row:1/span 2;justify-self:center;max-width:44px;height:38px;object-fit:contain;image-rendering:pixelated}.gets li:not(:has(small))>img{grid-row:1}.gets small{grid-column:2;font-size:14px;color:#6b4a2c}.hn{display:grid;place-items:center;width:38px;background:var(--wd);border:3px solid var(--ol);color:#ffd87e;font-size:22px}
 #gift .g-msg{margin:10px 0 0}#gift .endrow{margin-top:12px}#gift .endrow button{min-height:52px}
 .bagp{margin:8px 2px 10px;padding:7px 10px;background:var(--pap);border:3px solid var(--ol);font-size:16px;line-height:1.4;text-align:center}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
@@ -685,17 +686,18 @@ function crew(land){const box=document.createElement('div');box.innerHTML=mates(
   return {put(k,d){es.forEach(e=>{const x=+e.dataset.x,held=MP[e.dataset.f]?.[2]!=null;e.style.left=Math.round(mx(k,d)+x)+'px';e.style.top=Math.round(my(held?k:k+(x+20)/d*.7)-28+ +e.dataset.y)+'px'})},
     face(l){es.forEach(e=>e.classList.toggle('l',l))},
     step(t){es.forEach(e=>{const f=e.dataset.f,s=t>0&&SP[f+'w0']?SP[f+'w'+Math.floor(t/130)%4]:SP[f+Math.floor(Math.max(0,t)/170)%2];if(s)e.style.backgroundImage=`url(${s[2]})`})}}}
+// RD.gift: 도착했지만 아직 선물 창으로 받지 않은 동행. 창이 뜰 때 비로소 함께 걷는다
 // 선물: 다섯 걸음마다. 여섯 번째 길까지는 말씀 카드와 동행, 그다음부터는 포도송이와 힌트
 const lapOf=n=>Math.ceil(n/LAP)||1,giftAt=(lap,p)=>p%5||!p?null:lap>6?(p===25?{b:10,end:1}:p%10?{b:5}:{h:3}):p===5?{b:5}:p===15?{h:3}:p===25?{c:lap*3-1,end:1,m:MATES[lap-1][0]}:{c:lap*3-(p===10?3:2)};
 const giftName=g=>[g.c!=null&&(g.end?'도착 선물':'말씀 카드'),g.b&&`포도송이 ${g.b}개`,g.h&&`힌트 ${g.h}개`].filter(Boolean).join(', ');
-const hasCard=i=>RD.n>=(i/3|0)*LAP+[10,20,25][i%3],hasMate=i=>RD.n>=(i+1)*LAP;
-function grant(n){const g=giftAt(lapOf(n),posOf(n));if(!g)return;M.bun+=g.b||0;M.xh+=g.h||0;if(g.end)RD.at.push(RD.d);if(g.m)RD.on=[...RD.on.filter(x=>x!==g.m),g.m].slice(-2)}
+const hasCard=i=>RD.see>=(i/3|0)*LAP+[10,20,25][i%3],hasMate=i=>RD.see>=(i+1)*LAP&&RD.gift!==MATES[i][0];
+function grant(n){const g=giftAt(lapOf(n),posOf(n));if(!g)return;M.bun+=g.b||0;M.xh+=g.h||0;if(g.end)RD.at.push(RD.d);if(g.m)RD.gift=g.m}
 const dayBtn=()=>{const z=doneToday();return `<button class="day" data-a="road">${z?'':'<u aria-hidden="true"></u>'}<span>오늘의 걸음</span><small>${z?'오늘 완료':'3구절 풀기'}</small></button>`};
-function road(){const go=RD.see<RD.n,p=posOf(RD.n);S={view:'road',p:go?p-1:p===LAP&&!doneToday()?0:p,go};draw();scrollTo(0,0);look();if(go)stride()}
+function road(){const go=RD.see<RD.n,p=posOf(RD.n);S={view:'road',p:go?p-1:p===LAP&&!doneToday()?0:p,go};draw();scrollTo(0,0);look();if(go)stride();else claim()}
 const RB=k=>k<8?1:k<17?4:7,RF=['마리아','삭개오','룻','아모스','글로바','베드로'].map(n=>CA[0].findIndex(c=>c[0]===n));
 // 시험용 앱에서만 보이는 단추: 기다리지 않고 걸어 본다. 스토어 앱과 웹에서는 나오지 않는다
 const TEST=(()=>{try{return !!window.EmmausApp?.test?.()}catch{return false}})();
-function testWalk(k){if(!TEST||S.go)return;if(k==='0'){Object.assign(RD,{n:0,d:0,see:0,on:[],at:[]});M.xh=0;save();cloudNow();return road()}
+function testWalk(k){if(!TEST||S.go)return;if(k==='0'){Object.assign(RD,{n:0,d:0,see:0,on:[],at:[],gift:''});M.xh=0;save();cloudNow();return road()}
   const c=k==='5'?5-RD.n%5:1,d=RD.d;for(let i=0;i<c;i++){RD.d=dayNo();grant(++RD.n)}RD.d=d;RD.see=RD.n-1;save();road()}
 function paintRoad(){
   const p=S.p,lap=S.go?lapOf(RD.n):p?lapOf(RD.n):Math.floor(RD.n/LAP)+1,z=doneToday(),nx=[5,10,15,20,25].find(x=>x>p),g=nx&&giftAt(lap,nx);
@@ -707,7 +709,7 @@ function paintRoad(){
     ${TEST?'<div class="tst"><b>시험용</b><button data-tw="1">한 걸음</button><button data-tw="5">다음 선물까지</button><button data-tw="0">처음부터</button></div>':''}<div class="sides"><button class="sd" data-a="bag"><img src="${SP.pack[2]}" width="30" height="31" alt="">보따리</button><span class="gapx"></span>${sd('data-mv="-1"','l','이전')}${sd('data-mv="1"','r','다음')}</div>
     <div class="dock">${z?`<p class="rested"><b>오늘 걸음을 마쳤어요</b>내일 새 말씀으로 만나요</p><button data-a="today">한 번 더</button>`:'<button class="go" data-a="today">오늘의 말씀 풀기</button>'}</div>`}
 async function stride(){
-  const me=S,n=RD.n,to=posOf(n),end=()=>{if(S!==me)return;S.p=to;S.go=false;draw();look();present(n)};RD.see=n;save();
+  const me=S,n=RD.n,to=posOf(n),end=()=>{if(S!==me)return;RD.see=n;save();S.p=to;S.go=false;draw();look();present(n)};
   const map=document.getElementById('map'),land=map.querySelector('.in');if(calm.matches)return end();
   const N_=land.querySelectorAll('.n');N_[to-1].querySelectorAll('.pal,.mate').forEach(e=>e.remove());
   let skip=false;const gone=()=>S!==me||!land.isConnected,rest=ms=>skip?0:nap(ms);map.addEventListener('click',()=>skip=true,{once:true});
@@ -718,10 +720,15 @@ async function stride(){
   if(gone())return;cr.step(0);man.src=SP.jjoy[2];man.style.animation='hop .5s steps(5)';const b=N_[to];b.className='n sp '+(to%5?'s1':'g1');burst(b,14);beep(523,659,784);await rest(900);end()}
 // 선물 창
 const G1=document.getElementById('gift'),dateOf=d=>{const t=new Date(d*864e5);return `${t.getUTCMonth()+1}월 ${t.getUTCDate()}일`};
-const openGift=(h,body,acts)=>{G1.innerHTML=`<h2>${h}</h2>${body}<p class="g-msg" aria-live="polite"></p><div class="endrow">${acts||''}<button class="go" data-k="x">좋아요</button></div>`;if(!G1.open)G1.showModal();G1.scrollTop=0};
+const openGift=(h,body,acts)=>{G1.innerHTML=`<h2>${h}</h2>${body}<p class="g-msg" aria-live="polite"></p><div class="endrow">${acts||''}<button class="go" data-k="x">좋아요</button></div>`;G1.next=null;if(!G1.open)G1.showModal();G1.scrollTop=0};
+G1.addEventListener('close',()=>{const f=G1.next;G1.next=null;f?.()});
+// 도착 선물: 도착 카드를 닫으면 이어서 나온다. 닫으면 지도에 새 동행이 나타난다
+function claim(){const m=MATES.find(x=>x[0]===RD.gift);if(!m)return;RD.on=[...RD.on.filter(x=>x!==m[0]),m[0]].slice(-2);RD.gift='';save();beep(523,659,784,1047);
+  const s=SP[MP[m[0]][0]]||SP[MP[m[0]][0]+0],k=s[1]>30?4:6;openGift('선물을 획득하였습니다',`<div class="prize"><img src="${s[2]}" width="${s[0]*k}" height="${s[1]*k}" alt=""><b>${m[1]}</b><small>${m[2]||'이제 지도에서 함께 걸어요'}</small></div>`);
+  G1.next=()=>{if(S.view==='road'&&!S.go){draw();look();burst($.querySelector(`.m-${m[0]}`),14)}}}
 function present(n){const p=posOf(n),lap=lapOf(n),g=giftAt(lap,p);if(!g)return;beep(523,659,784,1047);
-  const gets=[g.b&&`<li><img src="${SP.b2[2]}" alt="">포도송이 ${g.b}개</li>`,g.h&&`<li><b class="hn">${g.h}</b>여분 힌트 ${g.h}개<small>힌트가 모자랄 때 이어서 쓸 수 있어요</small></li>`,g.m&&`<li><img src="${(SP[MP[g.m][0]]||SP[MP[g.m][0]+0])[2]}" alt="">${MATES[lap-1][1]}<small>${MATES[lap-1][2]||'이제 지도에서 함께 걸어요'}</small></li>`,g.end&&`<li><img src="${SP.stamp[2]}" alt="">${nth(RD.at.length)} 엠마오 도장</li>`].filter(Boolean).join('');
-  const i=g.c,c=i!=null;openGift(g.end?'엠마오에 도착했어요!':c?'말씀 카드를 받았어요':'선물을 받았어요',`${c?'<canvas class="cardv" role="img"></canvas>':`<img class="pk" src="${SP.pack1[2]}" alt="">`}${gets?`<ul class="gets">${gets}</ul>`:''}`,c?`<button data-send="${i}">보내기</button>`:'');if(c)drawCard(G1.querySelector('canvas'),i)}
+  const gets=[g.b&&`<li><img src="${SP.b2[2]}" alt="">포도송이 ${g.b}개</li>`,g.h&&`<li><b class="hn">${g.h}</b>여분 힌트 ${g.h}개<small>힌트가 모자랄 때 이어서 쓸 수 있어요</small></li>`,g.end&&`<li><img src="${SP.stamp[2]}" alt="">${nth(RD.at.length)} 엠마오 도장</li>`].filter(Boolean).join('');
+  const i=g.c,c=i!=null;openGift(g.end?'엠마오에 도착했어요!':c?'말씀 카드를 받았어요':'선물을 획득하였습니다',`${c?'<canvas class="cardv" role="img"></canvas>':`<img class="pk" src="${SP.pack1[2]}" alt="">`}${gets?`<ul class="gets">${gets}</ul>`:''}`,c?`<button data-send="${i}">보내기</button>`:'');if(c)drawCard(G1.querySelector('canvas'),i);if(g.m)G1.next=claim}
 const showCard=i=>{if(!hasCard(i))return;openGift('말씀 카드','<canvas class="cardv" role="img"></canvas>',`<button data-send="${i}">보내기</button>`);drawCard(G1.querySelector('canvas'),i)};
 G1.addEventListener('click',e=>{if(e.target===G1)return G1.close();const b=e.target.closest('button');if(!b)return;b.dataset.k?G1.close():sendCard(+b.dataset.send)});
 // 카드 그림: 게임 속 그림 조각을 도화지에 놓아 그린다. 한 조각이 화면의 두 점
@@ -792,7 +799,7 @@ const acct=()=>{try{return JSON.parse(window.EmmausApp?.account?.()||'null')}cat
 function blend(c,same){
   const top=(a,b)=>{for(const k in b||{})if(!(a[k]>=b[k]))a[k]=b[k]};
   (c.ch||[]).forEach((x,l)=>M.ch[l]&&top(M.ch[l],x));top(M.st,c.st);M.bun=Math.max(M.bun,c.bun||0);
-  const q=c.road,late=(c.at||0)>(M.at||0);if(q){if((q.n||0)>RD.n){RD.n=RD.see=q.n;RD.at=q.at||[]}RD.d=Math.max(RD.d,q.d||0);if(!same?!RD.on.length:late)RD.on=q.on||[]}
+  const q=c.road,late=(c.at||0)>(M.at||0);if(q){if((q.n||0)>RD.n){RD.n=RD.see=q.n;RD.at=q.at||[];RD.gift=q.gift||''}RD.d=Math.max(RD.d,q.d||0);if(!same?!RD.on.length:late)RD.on=q.on||[]}
   M.xh=same&&late?c.xh||0:same?M.xh:Math.max(M.xh,c.xh||0);
   if(!same){for(const k in c.run||{})if(!M.run[k]||M.run[k].r.length<c.run[k].r.length)M.run[k]=c.run[k];
     M.again=[...new Set([...(c.again||[]),...M.again])];if(c.last)M.last=c.last}
