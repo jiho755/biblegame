@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -38,6 +40,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          python3 tools/manifest.py www "$(git rev-list --count HEAD)"
           gradle -p android bundleRelease --no-daemon --stacktrace
           cp android/app/build/outputs/bundle/release/app-release.aab emmausgil.aab
           jarsigner -verify emmausgil.aab | head -3

@@ -28,12 +28,15 @@ dt{font-weight:700}dd{margin:2px 0 0}
 <p class="meta">앱 이름: 엠마오길 : 성경 빈칸 채우기 게임<br>운영자: 지호지음 (ZIHOZIUM) · 시행일: 2026년 12월 16일 · <a href="#en">English</a></p>
 <p>지호지음(이하 ‘운영자’)은 「개인정보 보호법」을 지키며, 엠마오길 이용자의 개인정보를 아래와 같이 다룹니다.</p>
 <div class="key"><ul>
-<li><strong>로그인하지 않으면</strong> 운영자의 서버로 개인정보를 보내지 않습니다. 게임은 모두 즐길 수 있습니다.</li>
+<li><strong>로그인하지 않으면</strong> 계정 정보와 게임 기록을 서버로 보내지 않습니다. 게임은 모두 즐길 수 있습니다.</li>
+<li>앱을 켜면 새 게임 파일이 있는지 확인하며, 이때 <strong>IP 주소</strong>가 파일을 보관하는 GitHub 서버에 남을 수 있습니다.</li>
 <li><strong>기록 백업을 위해 Google로 로그인하면</strong> 계정 정보와 게임 기록을 서버에 보관합니다.</li>
 <li>광고 도구와 이용 분석 도구를 쓰지 않습니다.</li></ul></div>
 
 <h2>1. 처리하는 개인정보와 목적</h2>
-<p>아래 정보는 기록 백업을 위해 Google로 로그인한 이용자에 한해 처리합니다.</p>
+<p>로그인 여부와 관계없이 처리하는 정보</p>
+<dl><div><dt>업데이트 확인 기록</dt><dd>IP 주소, 접속 시각. 앱이 새 게임 파일을 확인하고 내려받을 때 GitHub 서버에 자동으로 남습니다. 게임 기록이나 계정 정보는 보내지 않습니다.</dd></div></dl>
+<p>기록 백업을 위해 Google로 로그인한 이용자에 한해 처리하는 정보</p>
 <dl><div><dt>Google 계정 정보</dt><dd>이메일 주소, 이름, 프로필 사진 주소, 계정 고유 번호. Google 로그인 때 전달받으며, 이용자를 구분하고 로그인을 유지하는 데 씁니다. 이름과 사진은 로그인 과정에서 함께 전달될 뿐 게임에서 쓰지 않습니다.</dd></div><div><dt>게임 기록</dt><dd>통과한 장과 별, 포도송이, 풀던 문제와 입력한 답, 틀린 말씀 목록, 마지막으로 푼 위치, ‘오늘의 말씀’ 걸음 수와 받은 선물, 마지막으로 푼 날과 엠마오에 도착한 날, 게임 설정, 저장 시각. 다른 기기나 다시 설치한 앱에서 이어서 풀 수 있게 하는 데 씁니다.</dd></div><div><dt>접속 기록</dt><dd>IP 주소, 기기·앱 정보, 로그인 시각. 로그인할 때 Google 서버에 자동으로 남으며, 부정 이용을 막고 서비스를 안전하게 운영하는 데 씁니다.</dd></div></dl>
 <p>전화번호, 위치, 연락처, 사진 파일, 마이크, 카메라는 이용하지 않습니다. 앱이 쓰는 기기 권한은 인터넷 연결뿐입니다.</p>
 
@@ -55,6 +58,9 @@ dt{font-weight:700}dd{margin:2px 0 0}
 <h2>5. 처리 위탁과 국외 이전</h2>
 <p>로그인과 기록 보관을 Google의 Firebase 서비스에 맡기고 있습니다. 로그인 정보는 미국에 있는 서버에서 처리됩니다.</p>
 <dl><div><dt>받는 자</dt><dd>Google LLC (<a href="https://support.google.com/policies/contact/general_privacy_form">개인정보 문의</a>)</dd></div><div><dt>맡기는 일</dt><dd>Firebase Authentication: 로그인과 계정 관리<br>Cloud Firestore: 게임 기록 보관</dd></div><div><dt>서버 위치</dt><dd>로그인 정보: 미국<br>게임 기록: 대한민국(서울)</dd></div><div><dt>국외로 이전되는 항목</dt><dd>1항의 Google 계정 정보와 접속 기록</dd></div><div><dt>이전 시기와 방법</dt><dd>Google로 로그인하고 이용할 때 암호화된 통신으로 전송</dd></div><div><dt>이전받는 자의 이용 목적</dt><dd>로그인 처리, 계정 관리, 부정 이용 방지</dd></div><div><dt>보유 기간</dt><dd>3항과 같음</dd></div><div><dt>이전을 거부하는 방법</dt><dd>로그인하지 않으면 이전되지 않습니다. 이미 로그인했다면 계정을 삭제하면 됩니다. 이 경우 기록 백업만 쓸 수 없고 게임은 그대로 즐길 수 있습니다.</dd></div></dl>
+
+<p>게임 파일 보관과 전송은 GitHub에 맡기고 있습니다.</p>
+<dl><div><dt>받는 자</dt><dd>GitHub, Inc. (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">개인정보 처리방침</a>)</dd></div><div><dt>맡기는 일</dt><dd>새 게임 파일 보관과 전송</dd></div><div><dt>국가</dt><dd>미국 등</dd></div><div><dt>이전되는 항목</dt><dd>IP 주소, 접속 시각</dd></div><div><dt>이전 시기와 방법</dt><dd>앱을 켜거나 다시 열 때 암호화된 통신으로 전송</dd></div><div><dt>보유 기간</dt><dd>GitHub의 개인정보 처리방침에 따름</dd></div><div><dt>이전을 거부하는 방법</dt><dd>인터넷 연결을 끄고 이용하면 전송되지 않습니다. 이 경우 새 게임 파일을 받을 수 없지만 게임은 그대로 즐길 수 있습니다.</dd></div></dl>
 
 <h2>6. 이용자의 권리</h2>
 <p>이용자는 언제든지 개인정보의 열람, 정정, 삭제, 처리 정지와 동의 철회를 요청할 수 있습니다. 앱에서 직접 계정을 삭제하거나 <a href="mailto:zihocoffice@gmail.com">zihocoffice@gmail.com</a>으로 요청해 주세요. 본인인지 확인한 뒤 지체 없이 처리합니다. 법정대리인이나 위임받은 사람도 요청할 수 있습니다.</p>
@@ -84,7 +90,8 @@ dt{font-weight:700}dd{margin:2px 0 0}
 <section class="en" id="en" lang="en"><h1>Privacy Policy</h1>
 <p class="meta">App: 엠마오길 (Emmaus Road), a Bible fill-in-the-blank game<br>Developer: ZIHOZIUM (지호지음) · Effective December 16, 2026</p>
 <p>This is a summary. If it differs from the Korean text above, the Korean text applies.</p>
-<ul><li><strong>Without signing in</strong>, no personal information is sent to our servers. The whole game is available.</li>
+<ul><li><strong>Without signing in</strong>, no account information or game progress is sent to a server. The whole game is available.</li>
+<li>When the app opens, it checks GitHub for updated game files. GitHub, Inc. (United States) may log your IP address and the access time. No game progress is sent.</li>
 <li><strong>If you sign in with Google</strong> to back up your progress, we process your email address, name, profile picture URL and account identifier, your game progress (including daily steps, the dates of your last step and arrivals, and gifts) and settings, and access logs (IP address, device and app information, sign-in time). We use them only for sign-in, backup and security.</li>
 <li>We do not use advertising or analytics tools, and we do not sell or share your data.</li>
 <li>Google LLC processes the data for us through Firebase. Sign-in data is processed in the United States. Game progress is stored in Seoul, Korea.</li>

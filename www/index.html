@@ -175,7 +175,7 @@ button:active{transform:translateY(2px);box-shadow:inset 0 4px 0 var(--e)}
 .pool button:disabled{--c:#5d3d22;--e:#3f2813;--hi:#70492a;background:var(--c);color:#a98a66}
 .rest .sign{margin-bottom:10px}.sub{background:var(--pap);border:3px solid var(--ol);box-shadow:none}.sub b{color:var(--grape)}
 #set{border:4px solid var(--ol);background:var(--wd);box-shadow:inset 0 5px 0 var(--wh),inset 0 -6px 0 var(--wl)}#set button{--c:#a87543;--e:#7a4e28;--hi:#cf9c62}#set [aria-pressed=true]{--c:#a8402c;--e:#702417;--hi:#cf6a52}#set .go{--c:#e9b03c;--e:#a96d14;--hi:#ffd87e;width:100%}#set .card{margin:4px 0 14px}#set .seg button{padding:1px 2px 5px;min-height:var(--sh)}
-#set h2 small{float:right;font:14px/22px Galm,"Gowun Dodum",sans-serif;color:#ffe9c2;text-shadow:none}
+#set h2 .vr{font-style:normal}@media(max-width:345px){#set h2 .vr{display:none}}#set h2 small{float:right;font:14px/22px Galm,"Gowun Dodum",sans-serif;color:#ffe9c2;text-shadow:none}
 /* 설정은 화면 높이에 맞춰 줄어들어 스크롤 없이 한눈에 보인다 */
 #set{--sh:clamp(32px,6.1dvh,46px);--sg:clamp(3px,1.15dvh,11px);max-height:96dvh;padding:clamp(10px,2dvh,18px) 14px clamp(12px,2.2dvh,20px)}#set h2{font-size:22px;line-height:1.1;margin:0 0 var(--sg)}#set fieldset{margin:0 0 var(--sg)}#set legend{margin-bottom:3px;font-size:16px;line-height:1.2}#set .seg{gap:6px;margin:0}
 #set .card{display:flex;align-items:center;height:clamp(48px,9dvh,62px);margin:0;padding:0 8px;overflow:hidden}#set .card .b{padding-block:calc(1px + .12em) 0}@media(max-width:345px){#set .seg button{font-size:14px;white-space:nowrap}}#set .card .v{flex:1;margin:0;text-align:center;line-height:1.3;white-space:nowrap}#set .endrow{margin-top:calc(3*var(--sg) + 4px)}#set .go{min-height:clamp(40px,7.4dvh,54px);margin-top:2px;padding:2px 0 6px;font-size:21px}
@@ -189,7 +189,7 @@ button.b.no{--f:var(--bad);box-shadow:0 -3px 0 var(--f),0 3px 0 var(--f),-3px 0 
 .n.sp{cursor:default}.n.sp i{font-size:17px!important;padding:0 0 12px!important}.n.sp>span{height:auto;min-height:18px;margin-top:-4px}.n.sp>span b{font:15px/1.2 Galm,sans-serif;color:#fff6dc;white-space:nowrap}.n.sp>span b:not(:empty){background:#3a2416;padding:2px 6px 3px;box-shadow:0 -2px 0 var(--ol),0 2px 0 var(--ol),-2px 0 0 var(--ol),2px 0 0 var(--ol)}
 .eve{position:fixed!important;inset:0;z-index:0!important;pointer-events:none!important;background:linear-gradient(#4a2160,#c2562f)}
 .nextg{flex:1;margin:0;min-height:44px;padding:5px 8px 7px;display:flex;align-items:center;justify-content:center;gap:8px;background:#f6ebcb;border:4px solid var(--ol);color:#2f1a08;font-size:16px;line-height:1.25;text-align:center}.nextg img{width:26px;height:27px;image-rendering:pixelated}
-.sd img{image-rendering:pixelated}.rested{flex:3;margin:0;min-height:72px;padding:6px 8px 8px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#5a3a20;border:4px solid var(--ol);color:#f3dcb2;font-size:15px;line-height:1.35}.rested b{font-size:18px;color:#fff3d4}.tst{display:flex;align-items:center;gap:6px;margin:auto 0 8px;padding:6px;background:#2b1c14d9;color:#ffd87e;font-size:14px}.tst b{flex:none;padding:0 2px}.tst button{flex:1 1 auto;min-height:44px;padding:2px 4px 6px;font-size:15px;white-space:nowrap}.tst+.sides{margin-top:0}.flat main>.tst button{pointer-events:auto}.rested+button{flex:1.3;font-size:18px;white-space:nowrap;padding-inline:4px}
+.sd img{image-rendering:pixelated}.rested{flex:3;margin:0;min-height:72px;padding:6px 8px 8px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#5a3a20;border:4px solid var(--ol);color:#f3dcb2;font-size:15px;line-height:1.35}.rested b{font-size:18px;color:#fff3d4}.upd{align-self:center;margin:auto 0 8px;min-height:52px;padding:4px 18px 8px;font-size:14px;line-height:1.3;--c:#5f7f2e;--e:#3d5619;--hi:#93b552;color:#f4f7dc}.upd b{display:block;font-size:17px}.upd+.sides{margin-top:0}.flat main>.upd{pointer-events:auto}.tst{display:flex;align-items:center;gap:6px;margin:auto 0 8px;padding:6px;background:#2b1c14d9;color:#ffd87e;font-size:14px}.tst b{flex:none;padding:0 2px}.tst button{flex:1 1 auto;min-height:44px;padding:2px 4px 6px;font-size:15px;white-space:nowrap}.tst+.sides{margin-top:0}.flat main>.tst button{pointer-events:auto}.rested+button{flex:1.3;font-size:18px;white-space:nowrap;padding-inline:4px}
 #gift{width:min(90vw,380px);max-height:94dvh;overflow:auto;padding:16px 14px 18px;border:4px solid var(--ol);background:var(--wd);box-shadow:inset 0 5px 0 var(--wh),inset 0 -6px 0 var(--wl);color:#fff3d4;text-align:center}#gift::backdrop{background:#140c08b0}#gift h2{margin:2px 0 12px;font-size:24px;line-height:1.2;text-shadow:2px 2px 0 var(--ol)}
 .cardv{display:block;width:min(100%,290px,calc((94dvh - 270px)*.708));min-width:170px;height:auto;margin:0 auto}.cardv:has(+.gets){min-width:140px;width:min(100%,290px,calc((94dvh - 344px)*.708))}.pk{display:block;margin:-34px auto 0;width:120px;height:auto;image-rendering:pixelated}
 .prize{padding:20px 12px 14px;background:radial-gradient(circle at 50% 42%,#fff6cf 0 18%,#fbe9b0 19% 34%,#f6ebcb 35%);border:4px solid var(--ol);color:#2f1a08}.prize img{display:block;margin:0 auto 12px;max-width:100%;max-height:44dvh;object-fit:contain;image-rendering:pixelated;animation:hop .5s steps(5) 2}.prize b{display:block;font-size:24px;line-height:1.25}.prize small{display:block;margin-top:5px;font-size:15px;line-height:1.4;color:#6b4a2c}
@@ -588,13 +588,13 @@ function paint(){
       const at=p?p[0]:66;
       $.innerHTML=`${hud(p?`${BN[p[0]]} ${p[1]}${p[0]===18?'편':'장'}`:'성경 완독!',`${stars(ns)}${bunch()}<span>${LV[M.clv][0]} ${nd.toLocaleString()}/1,189장</span>`,tabs,gear)}${trail(66,100,at,GR.map(([a,b,s])=>post((a+b)/2,100,s)).join('')+
         span(0,66).map(i=>{const n=did(i);return `<button class="n bk k${cat(i)} ${n===CH[i]?'d':''} ${i===at?'c':''}" ${spot(i,100)} data-bk="${i}" aria-label="${BN[i]}, ${CH[i]}장 중 ${n}장 통과">${i===at?pals(i):''}<i>${AB[i]}</i><span>${BN[i]}<small>${n===CH[i]?'완독':`${n} / ${CH[i]}`}</small></span></button>`}).join(''),bioOf,i=>CA[2][i])}
-      <div class="sides">${wrong()}<span class="gapx"></span>${sd('data-hop="0"','l','구약')}${sd('data-hop="39"','r','신약')}</div>
+      ${newer()}<div class="sides">${wrong()}<span class="gapx"></span>${sd('data-hop="0"','l','구약')}${sd('data-hop="39"','r','신약')}</div>
       <div class="dock">${p?`<button class="go" data-ch="${p.join('.')}">${M.run[rk(...p)]?'이어서 풀기':'시작하기'}</button>`:''}${dayBtn()}</div>`;return}
     const c=cur(),tot=Object.values(M.st).reduce((a,b)=>a+b,0);
     $.innerHTML=hud(c<N?`${c+1}단계${isRev(c)?' 복습':''}`:'55단계 완주!',`${stars(tot)}${bunch()}<span>${Math.min(c,N)} / ${N}단계</span>`,tabs,gear)+
     trail(N,86,c,span(0,N/5).map(g=>post(g*5+2,86,`${g*5+1}~${g*5+5}단계 · ${slv(g*5)?'두 칸':'한 칸'} 고르기`)).join('')+
     span(0,N).map(k=>{const s=M.st[k],g=k/5|0;return `<button class="n ${isRev(k)?'rv':''} ${s?'d':k===c?'c':''}" ${spot(k,86)} data-st="${k}" ${k>c?'disabled':''} aria-label="${k+1}단계${isRev(k)?' 복습':''}, ${s?'별 '+s+'개':k===c?'도전할 차례':'잠김'}">${k===c?pals(g):''}<i>${isRev(k)?'복습':k+1}</i><span>${s?star(s):''}</span></button>`}).join('')+
-    '',k=>SB[k/5|0],k=>FOLK[SB[k/5|0]][(k%5>2)+0])+`<div class="sides">${wrong()}<span class="gapx"></span>${sd('data-mv="-1"','l','이전')}${sd('data-mv="1"','r','다음')}</div>`+
+    '',k=>SB[k/5|0],k=>FOLK[SB[k/5|0]][(k%5>2)+0])+newer()+`<div class="sides">${wrong()}<span class="gapx"></span>${sd('data-mv="-1"','l','이전')}${sd('data-mv="1"','r','다음')}</div>`+
     `<div class="dock">${c<N?`<button class="go" data-st="${c}">시작하기</button>`:'<button class="go" data-tab="0">성경 전체 풀기</button>'}${dayBtn()}</div>`;return}
   if(S.view==='road')return paintRoad();
   if(S.view==='bag')return paintBag();
@@ -662,6 +662,7 @@ $.addEventListener('click',e=>{
   else if(d.ch)chap(...d.ch.split('.').map(Number));
   else if(d.a==='again')again();
   else if(d.a==='road')road();else if(d.a==='today')today();else if(d.a==='bag')bag();
+  else if(d.a==='renew')renew();
   else if(d.tw)testWalk(d.tw);
   else if(d.m)mate(d.m);else if(d.card)showCard(+d.card);
   else if(d.a==='miss')start(mix(S.qs.filter((x,i)=>S.res[i]<2)),S.lv);
@@ -694,6 +695,7 @@ const lapOf=n=>Math.ceil(n/LAP)||1,giftAt=(lap,p)=>p%5||!p?null:lap>6?(p===25?{b
 const giftName=g=>[g.c!=null&&(g.end?'도착 선물':'말씀 카드'),g.b&&`포도송이 ${g.b}개`,g.h&&`힌트 ${g.h}개`].filter(Boolean).join(', ');
 const hasCard=i=>RD.see>=(i/3|0)*LAP+[10,20,25][i%3],hasMate=i=>RD.see>=(i+1)*LAP&&RD.gift!==MATES[i][0];
 function grant(n){const g=giftAt(lapOf(n),posOf(n));if(!g)return;M.bun+=g.b||0;M.xh+=g.h||0;if(g.end)RD.at.push(RD.d);if(g.m)RD.gift=g.m}
+const newer=()=>fresh?'<button class="upd" data-a="renew"><b>새 버전이 준비됐어요</b>눌러서 바로 바꾸기</button>':'';
 const dayBtn=()=>{const z=doneToday();return `<button class="day" data-a="road">${z?'':'<u aria-hidden="true"></u>'}<span>오늘의 걸음</span><small>${z?'오늘 완료':'3구절 풀기'}</small></button>`};
 function road(){const go=RD.see<RD.n,p=posOf(RD.n);S={view:'road',p:go?p-1:p===LAP&&!doneToday()?0:p,go};draw();scrollTo(0,0);look();if(go)stride();else claim()}
 const RB=k=>k<8?1:k<17?4:7,RF=['마리아','삭개오','룻','아모스','글로바','베드로'].map(n=>CA[0].findIndex(c=>c[0]===n));
@@ -774,8 +776,9 @@ let lastDay=dayNo();document.addEventListener('visibilitychange',()=>{if(documen
 // 설정: 글자 크기, 말씀 글꼴, 소리
 const FS=[['보통',20],['크게',24],['아주 크게',29]],FF=['도트 글꼴','일반 글꼴'],D=document.getElementById('set');
 const look2=()=>{document.documentElement.style.setProperty('--vs',FS[M.fs][1]+'px');document.body.classList.toggle('plainf',!!M.ff);document.body.classList.toggle('still',!M.fx)};
+const ver=()=>{try{const v=window.EmmausApp?.version?.();return v?`<i class="vr"> · v${v}</i>`:''}catch{return''}};
 const drawSet=()=>{const g=(t,k,l,v)=>`<fieldset><legend>${t}</legend><div class="seg" style="grid-template-columns:repeat(${l.length},minmax(0,1fr))">${l.map((x,i)=>`<button data-k="${k}" data-v="${i}" aria-pressed="${i===v}">${x}</button>`).join('')}</div></fieldset>`;
-  D.innerHTML=`<h2>설정<small>본문: 성경전서 개역한글판</small></h2>${g('글자 크기','fs',FS.map(x=>x[0]),M.fs)}${g('말씀 글꼴','ff',FF,M.ff)}<fieldset><legend>미리 보기</legend><div class="card"><p class="v">나의 <span class="b ok">목자</span>시니</p></div></fieldset>${g('배경 움직임','fx',['끄기','켜기'],M.fx)}${g('배경 음악','mus',['끄기','작게','보통'],M.mus)}${g('효과음','snd',['끄기','켜기'],+M.snd)}<div class="endrow">${acct()?.ready?`<button data-k="bk">기록 백업</button>`:''}<button class="go" data-k="x">닫기</button></div>`};
+  D.innerHTML=`<h2>설정<small>본문: 성경전서 개역한글판${ver()}</small></h2>${g('글자 크기','fs',FS.map(x=>x[0]),M.fs)}${g('말씀 글꼴','ff',FF,M.ff)}<fieldset><legend>미리 보기</legend><div class="card"><p class="v">나의 <span class="b ok">목자</span>시니</p></div></fieldset>${g('배경 움직임','fx',['끄기','켜기'],M.fx)}${g('배경 음악','mus',['끄기','작게','보통'],M.mus)}${g('효과음','snd',['끄기','켜기'],+M.snd)}<div class="endrow">${acct()?.ready?`<button data-k="bk">기록 백업</button>`:''}<button class="go" data-k="x">닫기</button></div>`};
 function openSet(){drawSet();D.showModal()}
 D.addEventListener('click',e=>{if(e.target===D)return D.close();const b=e.target.closest('button');if(!b)return;const {k,v}=b.dataset;if(k==='x')return D.close();if(k==='bk'){D.close();gate();return}
   M[k]=k==='snd'?v==='1':+v;save();look2();D.querySelectorAll(`[data-k=${k}]`).forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===v));
@@ -837,8 +840,12 @@ B0.addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if
   const a=acct();if(a?.uid)cloudPull();
   if(a?.ready&&!a.uid&&!M.seen)invite();else if(!B0.hidden)bye()})();
 const boot=d=>{look2();if(d?.qs){d.h??=HN;d.hk??=Math.max(0,secs(d.qs.length).findIndex(([a,b])=>d.at<b))}if(d&&d.view&&d.view!=='wait'&&d.view!=='free'&&!((d.view==='play'||d.view==='end')&&!d.qs))S=d;if(S.bad?.length&&S.lv<2){S.bad.forEach(i=>S.val[i]=null);S.bad=[]}S.view==='home'?home():S.view==='book'?openBook(S.b):draw()};
+// 새 게임 파일: 앱이 다 받아 두면 부른다. 시작 화면이 떠 있는 동안이면 바로 바꾸고, 아니면 첫 화면에서 알린다
+let fresh=false;const renew=()=>{save();cloudNow();EmmausApp.apply()};
+window.appUpdate=()=>{if(!B0.hidden&&!B0.classList.contains('gate'))return renew();fresh=true;if(S.view==='home'){const x=document.getElementById('map')?.scrollLeft;draw();const m=document.getElementById('map');if(m&&x!=null)m.scrollLeft=x}};
 // 폰의 뒤로 가기: 설정 닫기 → 문제에서 장 지도 → 책 지도. 책 지도에서는 false를 돌려주고 앱이 끝내기를 묻는다
 window.appBack=()=>{if(!B0.hidden){if(B0.classList.contains('gate')&&M.seen)bye();return B0.classList.contains('gate')&&!M.seen?false:true}if(D.open){D.close();return true}if(G1.open){G1.close();return true}if(S.view==='home')return false;if(S.view==='bag'||S.day){road();return true}S.view!=='book'&&S.c?openBook(S.c[0]):home();return true};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+try{window.EmmausApp?.ok?.()}catch{}
 }</script></body></html>

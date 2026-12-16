@@ -33,18 +33,25 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** 엠마오길: 앱 안에 든 게임(www 폴더)을 보여 주는 화면 하나짜리 앱. */
 public class MainActivity extends Activity {
     // 앱 안의 파일에 붙이는 주소. 실제 인터넷 주소가 아니라 이 앱 안에서만 쓰인다
     private static final String HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + HOST + "/index.html";
+    // 새 게임 파일이 있는 곳. 시험용 앱은 test, 스토어 앱은 live만 본다
+    private static final String FILES = "https://jiho755.github.io/biblegame/app/";
     private static final String PRIVACY = "https://jiho755.github.io/biblegame/privacy.html";
 
     private FrameLayout root;
     private WebView web;
     private Backup backup;
     private long lastBack;
+    private long lastCheck;
+    private Updates updates;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle state) {
@@ -66,6 +73,8 @@ public class MainActivity extends Activity {
         setContentView(root);
         backup = new Backup(this, (kind, data) -> web.evaluateJavascript(
                 "window.appCloud&&window.appCloud(" + JSONObject.quote(kind) + "," + data + ")", null));
+        updates = new Updates(getAssets()::open, new File(getFilesDir(), "web"),
+                FILES + (debuggable() ? "test/" : "live/"));
         openGame();
 
         if (Build.VERSION.SDK_INT >= 33) {
@@ -100,6 +109,27 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         web.loadUrl(HOME);
+    }
+
+    private boolean debuggable() {
+        return (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+    }
+
+    /** 켤 때와 다시 돌아올 때 새 게임 파일을 찾는다. 다 받으면 게임에 알린다. 인터넷이 없으면 조용히 넘어간다. */
+    private void findUpdate() {
+        long now = SystemClock.elapsedRealtime();
+        if (lastCheck != 0 && now - lastCheck < (debuggable() ? 20_000 : 3_600_000)) return;
+        lastCheck = now;
+        if (worker.isShutdown()) return;
+        worker.execute(() -> {
+            try {
+                if (updates.fetch()) runOnUiThread(() -> {
+                    if (!isDestroyed()) web.evaluateJavascript("window.appUpdate&&window.appUpdate()", null);
+                });
+            } catch (IOException | RuntimeException ignored) {
+                // 다음에 앱을 열 때 다시 찾는다
+            }
+        });
     }
 
     /** 게임(자바스크립트)이 부르는 기능. 이 앱 안의 파일만 열리므로 다른 사이트는 쓸 수 없다. */
@@ -137,7 +167,31 @@ public class MainActivity extends Activity {
         /** 시험용(디버그) 앱인지. 스토어 앱은 항상 false라 시험 단추가 나오지 않는다. */
         @JavascriptInterface
         public boolean test() {
-            return (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+            return debuggable();
+        }
+
+        /** 게임이 잘 열렸다고 알리면 그때부터 새 파일을 찾는다. */
+        @JavascriptInterface
+        public void ok() {
+            runOnUiThread(() -> {
+                updates.healthy();
+                findUpdate();
+            });
+        }
+
+        @JavascriptInterface
+        public int version() {
+            return updates.version();
+        }
+
+        /** 받아 둔 새 버전으로 게임을 다시 연다. 기록은 그대로다. */
+        @JavascriptInterface
+        public void apply() {
+            runOnUiThread(() -> {
+                updates.start();
+                web.clearCache(true);
+                web.loadUrl(HOME);
+            });
         }
 
         /** 말씀 카드 그림과 말씀을 다른 앱(카카오톡 등)으로 보낸다. 그림은 임시 폴더의 파일 하나만 덮어쓴다. */
@@ -208,7 +262,7 @@ public class MainActivity extends Activity {
                     String type = type(path);
                     return new WebResourceResponse(type,
                             type.startsWith("image") || type.startsWith("font") ? null : "utf-8",
-                            getAssets().open(path.substring(1)));
+                            updates.open(path.substring(1)));
                 } catch (IOException ignored) {
                     // 아래에서 404로 답한다
                 }
@@ -271,10 +325,12 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        if (lastCheck != 0) findUpdate();
     }
 
     @Override
     protected void onDestroy() {
+        worker.shutdownNow();
         root.removeView(web);
         web.destroy();
         super.onDestroy();
