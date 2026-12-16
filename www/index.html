@@ -575,8 +575,10 @@ function cameo(){const W=document.getElementById('who'),q=S.view==='play'&&S.qs[
   const id=k+(!S.done&&S.ans.some((a,i)=>!S.ok[i]&&(nm.includes(a)||a.includes(nm)))?'?':'');if(seen!==id){W.innerHTML=hero(k,'',0,'on');if(id!==k+'')W.querySelector('b').textContent='누구일까요?';seen=id}W.style.top=Math.round(Math.max(hi+15,hi+(lo-hi-96)/2+8))+'px'}
 function draw(){
   const root=document.scrollingElement;$.classList.remove('tight');paint();if(S.view==='play'&&!S.done&&root.scrollHeight>root.clientHeight+6)$.classList.add('tight');if(S.view==='play'){const cur=$.querySelector('.v .b:not(.ok):not([disabled])'),tr=$.querySelector('.tray');if(cur&&tr){const g=cur.getBoundingClientRect().bottom+14-tr.getBoundingClientRect().top;if(g>0)root.scrollBy(0,g)}}cameo();requestAnimationFrame(cameo);io?.disconnect();const map=document.getElementById('map');if(!map)return;
-  const wait=new Map,apply=()=>{wait.forEach((v,g)=>{if(g.classList.contains('on')===v)return;g.classList.toggle('on',v);if(v&&g.className.includes('wb'))g.getAnimations?.({subtree:true}).forEach(a=>a.startTime=0)});wait.clear()};
-  let rest=0;const moving=()=>{if(!rest)map.classList.add('gliding');clearTimeout(rest);rest=setTimeout(()=>{rest=0;map.classList.remove('gliding');apply();map.querySelectorAll('.wb.on').forEach(g=>g.getAnimations?.({subtree:true}).forEach(a=>a.startTime=0))},160)};
+  const wait=new Map,apply=()=>{wait.forEach((v,g)=>{if(g.classList.contains('on')===v)return;
+    // 걸어 다니는 양은 움직인 만큼 화면 밖으로 나가도, 제자리가 화면 안이면 멈추지 않는다(멈추면 돌아와서 켜고 끄기를 되풀이한다)
+    if(!v&&g.className.includes('f-sheep')){const x=g.offsetLeft-map.scrollLeft;if(x>-260&&x<map.clientWidth+260)return}g.classList.toggle('on',v);if(v&&g.className.includes('wb'))g.getAnimations?.({subtree:true}).forEach(tune)});wait.clear()};
+  let rest=0;const moving=()=>{if(!rest)map.classList.add('gliding');clearTimeout(rest);rest=setTimeout(()=>{rest=0;map.classList.remove('gliding');apply();map.querySelectorAll('.wb.on').forEach(g=>g.getAnimations?.({subtree:true}).forEach(tune))},160)};
   io=new IntersectionObserver(es=>{es.forEach(e=>wait.set(e.target,e.isIntersecting));if(!rest)apply()},{root:map,rootMargin:'0px 80px'});
   map.querySelectorAll('.fr,.bob,.wb,.shr').forEach(e=>io.observe(e));
   const bs=JSON.parse(map.dataset.s);let now=-1;
@@ -818,6 +820,17 @@ function shopTap(id){if(id==='shop')return store();if(id==='answer'){G1.close();
 function thank(ids){const n=ids.reduce((a,i)=>a+(WARES.find(w=>w[0]===i)?.[2]||0),0);if(!n)return;M.bun+=n;save();const show=()=>{if(!B0.hidden||G1.open&&!inStore())return setTimeout(show,800);beep(523,659,784,1047);openGift('후원해 주셔서 고맙습니다',`<div class="prize"><img src="${SP.b2[2]}" width="${SP.b2[0]*4}" height="${SP.b2[1]*4}" alt=""><b>포도송이 ${n}개</b><small>보내 주신 마음으로 더 좋은 엠마오길을 만들게요</small></div>`);G1.next=()=>{if(S.view==='home')home()}};show()}
 const thanks=()=>{try{const s=window.EmmausApp?.takeThanks?.();if(s)thank(s.split(' '))}catch{}};
 window.appShop=x=>{const was=inStore();if(x==='update'){thanks();if(S.view==='play'&&!S.done)draw();const s=shop(),now=s&&JSON.stringify(s);if(inStore()&&was&&now!==lastShop)store(s.noads&&!lastNo?'이제 힌트가 무제한이에요. 고맙습니다':'')}else if(was)G1.querySelector('.g-msg').textContent=x==='pending'?'결제를 기다리고 있어요. 끝나면 저절로 드려요':x==='cancel'?'':'구매하지 못했어요. 잠시 뒤에 다시 해 주세요'};
+// 배터리 아끼기: 그림이 몇 장씩 바뀌는(steps) 끝없는 움직임은 브라우저가 1초에 60번 계산하지 않게 세워 두고,
+// 여기서 다음 장으로 바뀔 때가 된 것만 시간을 밀어 준다. 지도를 넘기는 동안과 화면이 꺼진 동안에는 밀지 않는다
+const TICK=100,beat=new Map;let beatT=0,beatAt=0;
+let beatV=0;
+// 물결은 조각끼리 어긋나지 않게 모두 같은 시계에 맞춘다
+const tune=a=>{const b=beat.get(a);if(b){b.w=1;a.currentTime=beatV}else a.startTime=0};
+const beatGo=()=>{const n=performance.now(),d=Math.min(400,n-beatAt);beatAt=n;if(document.hidden||document.querySelector('.map.gliding'))return;
+  beatV+=d;for(const [a,b] of beat){const k=Math.floor(beatV/b.i);if(k===b.k)continue;b.k=k;if(!a.effect?.target?.isConnected||a.playState==='idle'){beat.delete(a);continue}if(b.w)a.currentTime=beatV;else a.currentTime+=beatV-b.v;b.v=beatV}
+  if(!beat.size){clearInterval(beatT);beatT=0}};
+document.addEventListener('animationstart',e=>{for(const a of e.target.getAnimations({subtree:!!e.pseudoElement})){if(beat.has(a)||!a.effect)continue;const i=a.effect.getComputedTiming(),f=a.effect.getKeyframes(),n=/^steps\((\d+)/.exec(f[0]?.easing||'');if(i.iterations!==Infinity||!n)continue;a.pause();const w=!!e.target.closest('.wb');if(w)a.currentTime=beatV;beat.set(a,{w,v:beatV,k:-1,i:f.length>2?200:Math.max(90,i.duration/n[1]-20)})}
+  if(beat.size&&!beatT){beatAt=performance.now();beatT=setInterval(beatGo,TICK)}});
 // 자정을 넘겨 돌아오면 새 하루로 바꿔 보여 준다
 let lastDay=dayNo();document.addEventListener('visibilitychange',()=>{if(document.hidden||dayNo()===lastDay)return;lastDay=dayNo();if(S.view==='home'){draw();look()}else if(S.view==='road'&&!S.go&&!G1.open)road()});
 {const u=n=>`url(${SP[n][2]})!important`,e=document.createElement('style');e.textContent=['s0:sto0','s1:sto1','g0:pack','g1:pack1'].map(x=>{const [a,b]=x.split(':');return `.n.sp.${a} i{background-image:${u(b)}}`}).join('');document.head.append(e)}

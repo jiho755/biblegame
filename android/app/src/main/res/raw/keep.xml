@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 이름으로 찾아 쓰는 값: 줄이기가 지우지 않게 한다(구글 로그인, 광고 번호) -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/default_web_client_id,@string/ad_app,@string/ad_unit,@xml/*" />
