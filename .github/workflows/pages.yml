@@ -1,11 +1,11 @@
 name: 안내 페이지와 새 게임 파일 올리기
 
 # site 폴더(개인정보 처리방침, 계정 삭제 안내)와, 시험용 앱이 스스로 받아 갈 게임 파일(app/test)을 올린다.
-# 스토어 앱이 보는 app/live는 store 태그가 있을 때 그 태그의 파일로 채운다
+# 스토어 앱이 보는 app/live는 store-version.txt에 적힌 커밋의 파일로 채운다
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'www/**', 'tools/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'www/**', 'tools/**', 'store-version.txt', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -33,11 +33,11 @@ jobs:
           cp -r site/. _site/
           cp -r www _site/app/test
           python3 tools/manifest.py _site/app/test "$(git rev-list --count HEAD)"
-          if git rev-parse -q --verify refs/tags/store >/dev/null; then
-            mkdir _live && git archive store www | tar -x -C _live
-            mv _live/www _site/app/live
-            python3 tools/manifest.py _site/app/live "$(git rev-list --count store)"
-          fi
+          V=$(tr -d '[:space:]' < store-version.txt)
+          git merge-base --is-ancestor "$V" HEAD
+          mkdir _live && git archive "$V" www | tar -x -C _live
+          mv _live/www _site/app/live
+          python3 tools/manifest.py _site/app/live "$(git rev-list --count "$V")"
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
