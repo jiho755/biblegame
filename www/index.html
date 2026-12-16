@@ -690,7 +690,7 @@ const lapOf=n=>Math.ceil(n/LAP)||1,giftAt=(lap,p)=>p%5||!p?null:lap>6?(p===25?{b
 const giftName=g=>[g.c!=null&&(g.end?'도착 선물':'말씀 카드'),g.b&&`포도송이 ${g.b}개`,g.h&&`힌트 ${g.h}개`].filter(Boolean).join(', ');
 const hasCard=i=>RD.n>=(i/3|0)*LAP+[10,20,25][i%3],hasMate=i=>RD.n>=(i+1)*LAP;
 function grant(n){const g=giftAt(lapOf(n),posOf(n));if(!g)return;M.bun+=g.b||0;M.xh+=g.h||0;if(g.end)RD.at.push(RD.d);if(g.m)RD.on=[...RD.on.filter(x=>x!==g.m),g.m].slice(-2)}
-const dayBtn=()=>{const z=doneToday();return `<button class="day" data-a="road">${z?'':'<u aria-hidden="true"></u>'}<span>오늘의 말씀</span><small>${z?'오늘 완료':`${nth(RD.n%LAP+1)} 걸음`}</small></button>`};
+const dayBtn=()=>{const z=doneToday();return `<button class="day" data-a="road">${z?'':'<u aria-hidden="true"></u>'}<span>오늘의 걸음</span><small>${z?'오늘 완료':'3구절 풀기'}</small></button>`};
 function road(){const go=RD.see<RD.n,p=posOf(RD.n);S={view:'road',p:go?p-1:p===LAP&&!doneToday()?0:p,go};draw();scrollTo(0,0);look();if(go)stride()}
 const RB=k=>k<8?1:k<17?4:7,RF=['마리아','삭개오','룻','아모스','글로바','베드로'].map(n=>CA[0].findIndex(c=>c[0]===n));
 // 시험용 앱에서만 보이는 단추: 기다리지 않고 걸어 본다. 스토어 앱과 웹에서는 나오지 않는다
