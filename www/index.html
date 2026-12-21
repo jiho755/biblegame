@@ -839,7 +839,7 @@ const FS=[['보통',20],['크게',24],['아주 크게',29]],FF=['도트 글꼴',
 const look2=()=>{document.documentElement.style.setProperty('--vs',FS[M.fs][1]+'px');document.body.classList.toggle('plainf',!!M.ff);document.body.classList.toggle('still',!M.fx)};
 const ver=()=>{try{const v=window.EmmausApp?.version?.();return v?`<i class="vr"> · v${v}</i>`:''}catch{return''}};
 const drawSet=()=>{const g=(t,k,l,v)=>`<fieldset><legend>${t}</legend><div class="seg" style="grid-template-columns:repeat(${l.length},minmax(0,1fr))">${l.map((x,i)=>`<button data-k="${k}" data-v="${i}" aria-pressed="${i===v}">${x}</button>`).join('')}</div></fieldset>`;
-  D.innerHTML=`<h2>설정<small>본문: 성경전서 개역한글판${ver()}</small></h2>${g('글자 크기','fs',FS.map(x=>x[0]),M.fs)}${g('말씀 글꼴','ff',FF,M.ff)}<fieldset><legend>미리 보기</legend><div class="card"><p class="v">나의 <span class="b ok">목자</span>시니</p></div></fieldset>${g('배경 움직임','fx',['끄기','켜기'],M.fx)}${g('배경 음악','mus',['끄기','작게','보통'],M.mus)}${g('효과음','snd',['끄기','켜기'],+M.snd)}<div class="endrow">${acct()?.ready?`<button data-k="bk">기록 백업</button>`:''}${shop()?'<button data-k="shop">후원</button>':''}<button class="go" data-k="x">닫기</button></div>`};
+  D.innerHTML=`<h2>설정<small>본문: 성경전서 개역한글판${ver()}</small></h2>${g('글자 크기','fs',FS.map(x=>x[0]),M.fs)}${g('말씀 글꼴','ff',FF,M.ff)}<fieldset><legend>미리 보기</legend><div class="card"><p class="v">나의 <span class="b ok">목자</span>시니</p></div></fieldset>${g('배경 움직임','fx',['끄기','켜기'],M.fx)}${g('배경 음악','mus',['끄기','작게','보통'],M.mus)}${g('효과음','snd',['끄기','켜기'],+M.snd)}<div class="endrow">${acct()?.ready?`<button data-k="bk">계정 설정</button>`:''}${shop()?'<button data-k="shop">후원</button>':''}<button class="go" data-k="x">닫기</button></div>`};
 function openSet(){drawSet();D.showModal()}
 D.addEventListener('click',e=>{if(e.target===D)return D.close();if(TEST&&e.target.closest('.vr')&&++tst===5){e.target.closest('.vr').textContent=' · 시험 단추 켜짐'}const b=e.target.closest('button');if(!b)return;const {k,v}=b.dataset;if(k==='x')return D.close();if(k==='bk'){D.close();gate();return}if(k==='shop'){D.close();store();return}
   M[k]=k==='snd'?v==='1':+v;save();look2();D.querySelectorAll(`[data-k=${k}]`).forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===v));
@@ -887,9 +887,9 @@ const tell=m=>{const e=B0.querySelector('.g-msg');if(e)e.textContent=m||''};
 const sheet=(title,body,tray)=>{B0.hidden=false;B0.className='gate';B0.innerHTML=`<div class="g-top">${ropes}<div class="plank"><h1>${title}</h1></div><div class="g-note">${body}</div></div><div class="w3" aria-hidden="true"></div><div class="g-tray"><p class="g-msg" aria-live="polite"></p>${tray}</div>`};
 const keeps=`<ul><li><img src="${SP.s1[2]}" alt="">모은 별과 통과한 장</li><li><img src="${SP.b2[2]}" alt="">포도송이</li><li><img src="${SP.scroll[2]}" alt="">풀던 문제와 틀린 말씀</li></ul>`;
 const law='<button class="g-law" data-g="law">개인정보 처리방침</button>';
-const invite=()=>sheet('기록 백업',`<p>로그인해 두면 폰을 바꾸거나 앱을 다시 깔아도 그대로 이어서 풀 수 있어요.</p>${keeps}`,
+const invite=()=>sheet('계정 설정',`<p>로그인해 두면 폰을 바꾸거나 앱을 다시 깔아도 그대로 이어서 풀 수 있어요.</p>${keeps}`,
   `<button class="gg" data-g="login">Google로 계속하기</button><button class="later" data-g="close">${M.seen?'닫기':'로그인 없이 시작하기'}</button><small>로그인하지 않아도 모두 즐길 수 있어요.${M.seen?'':'<br>나중에 설정에서 로그인할 수 있어요.'}</small>${law}`);
-const panel=m=>{const a=acct()||{};sheet('기록 백업',`<p class="g-me">${String(a.email||'').replace(/[<>&"]/g,'')}</p><p>${M.bk?`마지막 백업: ${ago(M.bk)}`:'아직 백업하지 않았어요'}<br>문제를 풀면 저절로 백업돼요.</p>${keeps}`,
+const panel=m=>{const a=acct()||{};sheet('계정 설정',`<p class="g-me">${String(a.email||'').replace(/[<>&"]/g,'')}</p><p>${M.bk?`마지막 백업: ${ago(M.bk)}`:'아직 백업하지 않았어요'}<br>문제를 풀면 저절로 백업돼요.</p>${keeps}`,
   `<button class="go" data-g="close">닫기</button><div class="g-two"><button class="later" data-g="logout">로그아웃</button><button class="later" data-g="erase">계정 삭제</button></div>${law}`);tell(m)};
 const sure=()=>sheet('계정 삭제',`<p>백업해 둔 기록과 로그인 정보를 모두 지워요. 지운 백업은 되돌릴 수 없어요.</p><p>이 폰에 있는 기록은 그대로 남아요.</p>`,
   `<button class="later" data-g="erase2">계정과 백업 지우기</button><button class="go" data-g="back">그만두기</button>`);
